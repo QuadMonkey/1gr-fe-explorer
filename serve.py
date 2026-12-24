@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 import webbrowser
 
-ROOT = Path(__file__).resolve().parent / "app"
+ROOT = Path(__file__).resolve().parent
 
 
 class ExplorerHandler(SimpleHTTPRequestHandler):

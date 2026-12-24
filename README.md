@@ -2,7 +2,11 @@
 
 An interactive 3D explorer of the 4.0 litre 1GR-FE V6, as fitted to the 2010-onwards FJ Cruiser (Dual VVT-i). Rotate it, take it apart and see how each part works, all in your browser.
 
-![The complete engine](docs/images/engine.jpg)
+## [Open the explorer](https://quadmonkey.github.io/1gr-fe-explorer/)
+
+Runs in your browser, with nothing to install. The engine is a 30 MB download.
+
+[![The complete engine](docs/images/engine.jpg)](https://quadmonkey.github.io/1gr-fe-explorer/)
 
 ## What it does
 
@@ -17,7 +21,7 @@ An interactive 3D explorer of the 4.0 litre 1GR-FE V6, as fitted to the 2010-onw
 |---|---|---|
 | ![Internals view](docs/images/internals.jpg) | ![Exploded view](docs/images/exploded.jpg) | ![Part information panel](docs/images/info.jpg) |
 
-## Run it
+## Run it on your own computer
 
 You need [Python 3](https://www.python.org/downloads/) and a current version of Chrome, Edge or Brave. Nothing else to install, and it works offline.
 
@@ -41,6 +45,6 @@ The engine was modelled with Python scripts in [Blender](https://www.blender.org
 
 ## Licence
 
-Released under the [MIT licence](LICENSE). Three.js and its bundled add-ons in `app/lib/three/` belong to their authors and keep their own licences.
+Released under the [MIT licence](LICENSE). Three.js and its bundled add-ons in `lib/three/` belong to their authors and keep their own licences.
 
 This is an unofficial project. It is not affiliated with, endorsed by or sponsored by Toyota. Toyota and FJ Cruiser are trademarks of Toyota Motor Corporation, used here only to identify the engine.
