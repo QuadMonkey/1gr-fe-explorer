@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171a1c">
+  <title>1GR-FE — Engineering Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./lib/three/three.module.js",
+        "three/addons/": "./lib/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app" aria-label="1GR-FE interactive engine explorer">
+    <div id="viewport" aria-label="Interactive three-dimensional engine model"></div>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="labels" aria-label="Component labels"></div>
+
+    <header>
+      <button id="wordmark" class="wordmark" title="Engine specifications">
+        <span class="wordmark-title">1GR-FE</span>
+        <span class="wordmark-subtitle">4.0 litre V6, Dual VVT-i</span>
+      </button>
+    </header>
+
+    <button id="directory-toggle" class="quiet-button directory-toggle" aria-label="Toggle component directory" aria-expanded="true" aria-controls="directory">Components</button>
+
+    <aside id="directory" class="directory panel" aria-label="Component directory">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">Engine assembly</span>
+          <h2>Components</h2>
+        </div>
+        <button id="directory-close" class="icon-button" aria-label="Collapse directory" title="Collapse directory">×</button>
+      </div>
+      <div class="search-wrap">
+        <label class="sr-only" for="component-search">Search components</label>
+        <input id="component-search" type="search" placeholder="Find a component" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="directory-tools">
+        <span id="component-count" aria-live="polite"></span>
+        <button id="show-all" class="text-button">Show all</button>
+      </div>
+      <div id="directory-tree" class="directory-tree" aria-label="Engine components"></div>
+    </aside>
+
+    <aside id="info-panel" class="info-panel panel" aria-label="Component information" aria-hidden="true" inert>
+      <div class="panel-heading info-heading">
+        <span id="info-category" class="eyebrow"></span>
+        <button id="info-close" class="icon-button" aria-label="Close component information" title="Close">×</button>
+      </div>
+      <div class="info-scroll">
+        <h2 id="info-name"></h2>
+        <div id="info-confidence" class="confidence"></div>
+        <p id="info-accuracy" class="accuracy"></p>
+        <div class="info-actions" aria-label="Component actions">
+          <button id="action-focus" class="action-button">Focus</button>
+          <button id="action-isolate" class="action-button" aria-pressed="false">Isolate</button>
+          <button id="action-hide" class="action-button" aria-pressed="false">Hide</button>
+          <button id="action-seethrough" class="action-button" aria-pressed="false">See-through</button>
+        </div>
+        <section class="info-section">
+          <h3>Purpose</h3>
+          <p id="info-purpose"></p>
+        </section>
+        <section class="info-section">
+          <h3>How it works</h3>
+          <p id="info-how"></p>
+        </section>
+        <section class="info-section">
+          <h3>Location</h3>
+          <p id="info-location"></p>
+        </section>
+        <section id="connected-section" class="info-section">
+          <h3>Connected components</h3>
+          <div id="info-connected" class="chips"></div>
+        </section>
+        <section id="specs-section" class="info-section">
+          <h3>Specifications</h3>
+          <table class="specs-table"><tbody id="info-specs"></tbody></table>
+        </section>
+      </div>
+    </aside>
+
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+    <div class="control-dock" aria-label="Viewport controls">
+      <div class="control-bar">
+        <label class="select-control">
+          <span class="sr-only">View preset</span>
+          <select id="view-select" aria-label="View preset">
+            <option value="" hidden>Free view</option>
+            <option value="three-quarter" selected>Three-quarter</option>
+            <option value="front">Front</option>
+            <option value="rear">Rear</option>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+          </select>
+        </label>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <label class="select-control layer-control">
+          <span class="sr-only">Engine layer</span>
+          <select id="layer-select" aria-label="Engine layer">
+            <option value="complete">Complete engine</option>
+            <option value="without-cover">Without cover</option>
+            <option value="bare">Bare engine</option>
+            <option value="internals">Internals</option>
+          </select>
+        </label>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <button id="explode-toggle" class="bar-button" aria-pressed="false">Exploded</button>
+        <label id="explode-slider-wrap" class="explode-control" hidden>
+          <span class="sr-only">Explosion amount</span>
+          <input id="explode-range" type="range" min="0" max="100" value="100" step="1" aria-label="Explosion amount">
+          <output id="explode-value" for="explode-range">100</output>
+        </label>
+        <button id="labels-toggle" class="bar-button" aria-pressed="false">Labels</button>
+        <button id="reset-view" class="bar-button" aria-label="Reset camera view" title="Reset view (R)">Reset</button>
+      </div>
+    </div>
+
+    <button id="help-button" class="quiet-button help-button" aria-label="Show keyboard and navigation shortcuts">Shortcuts</button>
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+
+    <section id="loading-screen" class="loading-screen" aria-label="Loading engine">
+      <div class="loading-content">
+        <div class="loading-mark">1GR-FE</div>
+        <p id="loading-message">Preparing engineering model</p>
+        <div class="progress-track" role="progressbar" aria-label="Loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="loading-progress" class="progress-value"></div>
+        </div>
+        <span id="loading-percent" class="loading-percent">0%</span>
+      </div>
+    </section>
+
+    <section id="error-screen" class="error-screen" hidden aria-labelledby="error-title">
+      <div class="error-content">
+        <span class="eyebrow">1GR-FE Explorer</span>
+        <h1 id="error-title">Unable to open the model</h1>
+        <p id="error-message"></p>
+        <div id="error-help" class="error-help"></div>
+        <button id="error-retry" class="action-button">Try again</button>
+      </div>
+    </section>
+
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <div class="panel-heading">
+        <h2 id="help-title">Navigation</h2>
+        <button id="help-close" class="icon-button" aria-label="Close shortcuts">×</button>
+      </div>
+      <dl class="shortcut-list">
+        <div><dt>Rotate</dt><dd>Left drag or one-finger drag</dd></div>
+        <div><dt>Pan</dt><dd>Right drag, Shift + drag, or two fingers</dd></div>
+        <div><dt>Zoom at cursor</dt><dd>Mouse wheel or pinch</dd></div>
+        <div><dt>Focus component</dt><dd>Double-click</dd></div>
+        <div><dt>See-through parts</dt><dd>Clickable where nothing solid is in front</dd></div>
+        <div><dt>Engine specifications</dt><dd>Click the 1GR-FE name</dd></div>
+        <div><dt>Rotate / zoom</dt><dd>Arrow keys / + and −</dd></div>
+        <div><dt>Reset view</dt><dd>R</dd></div>
+        <div><dt>Clear selection</dt><dd>Escape or empty click</dd></div>
+      </dl>
+    </dialog>
+  </main>
+  <script>
+    // Modules cannot load over file://, so this has to be a classic script.
+    if (location.protocol === 'file:') {
+      document.getElementById('loading-screen').hidden = true;
+      document.getElementById('error-screen').hidden = false;
+      document.getElementById('error-message').textContent = 'The Explorer cannot run from a file opened directly in the browser.';
+      document.getElementById('error-help').textContent = 'Close this tab and double-click start.bat in the project folder. It serves the app at http://localhost:8123.';
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

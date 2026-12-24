@@ -1,0 +1,46 @@
+# 1GR-FE Explorer
+
+An interactive 3D explorer of the 4.0 litre 1GR-FE V6, as fitted to the 2010-onwards FJ Cruiser (Dual VVT-i). Rotate it, take it apart and see how each part works, all in your browser.
+
+![The complete engine](docs/images/engine.jpg)
+
+## What it does
+
+- **72 separate parts**, from the engine cover down to the pistons, valves and individual chain links.
+- **Click any part** to read what it does, how it works, where it sits and what it connects to.
+- **Exploded view** with a slider, separating each cylinder bank along its own axis.
+- **Internals view** that turns the castings see-through.
+- Free rotation in every direction, preset views, name labels and a searchable parts list.
+- Isolate, hide or see through any part.
+
+| Internals | Exploded | Part information |
+|---|---|---|
+| ![Internals view](docs/images/internals.jpg) | ![Exploded view](docs/images/exploded.jpg) | ![Part information panel](docs/images/info.jpg) |
+
+## Run it
+
+You need [Python 3](https://www.python.org/downloads/) and a current version of Chrome, Edge or Brave. Nothing else to install, and it works offline.
+
+1. Click **Code**, then **Download ZIP**, and unzip it.
+2. **Windows:** double-click `start.bat`. **Mac or Linux:** run `python3 serve.py --open` in the folder (not tested).
+3. Your browser opens at `http://localhost:8123`.
+
+Opening `index.html` directly will not work, because browsers block 3D files loaded that way.
+
+## How accurate is it?
+
+Part layout and visible shapes follow photographs of real 2010+ engines. Specifications come mainly from Toyota technical documents. Most casting dimensions are not published, so **shapes and sizes are estimates**, and small casting details are simplified. Each part's panel says what is verified and what is estimated.
+
+Secondary air injection is modelled because it appears on the photographed engines. It may not be fitted in every market.
+
+**Do not use this for measurements, repairs or ordering parts.** Use the official workshop manual.
+
+## How it is made
+
+The engine was modelled with Python scripts in [Blender](https://www.blender.org/) and is shown with [Three.js](https://threejs.org/). It was built with AI tools: Claude and Kimi.
+
+## Licence
+
+Released under the [MIT licence](LICENSE). Three.js and its bundled add-ons in `app/lib/three/` belong to their authors and keep their own licences.
+
+This is an unofficial project. It is not affiliated with, endorsed by or sponsored by Toyota. Toyota and FJ Cruiser are trademarks of Toyota Motor Corporation, used here only to identify the engine.
