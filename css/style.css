@@ -162,7 +162,7 @@ button { border: 0; }
 .explode-control { display: flex; align-items: center; gap: 6px; padding: 0 5px; }
 .explode-control input { width: 92px; accent-color: var(--accent); cursor: pointer; }
 .explode-control output { min-width: 23px; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
-.explode-control output.rpm-value { min-width: 46px; }
+.speed-control { display: flex; }
 .volume-control span { font-size: 11px; }
 .volume-control input { width: 64px; }
 

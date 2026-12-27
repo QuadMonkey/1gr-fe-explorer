@@ -123,11 +123,10 @@
           <output id="explode-value" for="explode-range">100</output>
         </label>
         <button id="run-toggle" class="bar-button" aria-pressed="false" title="Run or pause the engine (P)" hidden>Run</button>
-        <label id="rpm-wrap" class="explode-control" hidden>
-          <span class="sr-only">Crank speed</span>
-          <input id="rpm-range" type="range" min="10" max="700" value="700" step="10" aria-label="Crank speed" aria-valuetext="700 rpm">
-          <output id="rpm-value" class="rpm-value" for="rpm-range">700 rpm</output>
-        </label>
+        <div id="speed-wrap" class="speed-control" role="group" aria-label="Engine speed" hidden>
+          <button id="speed-idle" class="bar-button" aria-pressed="true" title="Idle, 700 rpm">Idle</button>
+          <button id="speed-slow" class="bar-button" aria-pressed="false" title="Slow motion, 60 rpm">Slow</button>
+        </div>
         <label id="volume-wrap" class="explode-control volume-control" title="Volume" hidden>
           <span>Volume</span>
           <input id="volume-range" type="range" min="0" max="100" value="70" step="5" aria-label="Engine sound volume">

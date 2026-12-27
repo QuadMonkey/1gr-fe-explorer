@@ -14,7 +14,7 @@ Runs in your browser, with nothing to install. The engine is a 34 MB download.
 - **Click any part** to read what it does, how it works, where it sits and what it connects to.
 - **Exploded view** with a slider, separating each cylinder bank along its own axis.
 - **Internals view** that hides the outer parts and shows only what is inside.
-- **Run the engine**: crank, pistons, valves, chains and belt all move in time, from slow motion up to idle, with sound. The volume slider goes down to silent.
+- **Run the engine**: crank, pistons, valves, chains and belt all move in time, at idle or in slow motion, with sound. The volume slider goes down to silent.
 - **Service notes** on many parts, such as fluid capacities and what to check.
 - Free rotation in every direction, preset views, name labels and a searchable parts list.
 - Isolate, hide or see through any part.

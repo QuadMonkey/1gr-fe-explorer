@@ -234,7 +234,7 @@ function run(stage, data, gltf, motionData) {
   for (const [name, node] of nodes) { console.warn(`No component data for node ${name}`); node.visible = false; }
   const byId = new Map(parts.map((p) => [p.data.id, p]));
 
-  let motion = null, running = false, crank = 0, rpm = 700, sinceStart = 0;
+  let motion = null, running = false, crank = 0, rpm = 700, chosenRpm = 700, sinceStart = 0;
   const sound = motionData && createSound(request('assets/engine.wav').then((r) => r.arrayBuffer()));
   const soundFailed = (error) => console.warn('No engine sound:', error);
   try {
@@ -397,6 +397,7 @@ function run(stage, data, gltf, motionData) {
     if (stepExplode(dt)) busy = true;
     if (running) {
       sinceStart += dt;
+      rpm = Math.abs(chosenRpm - rpm) < 1 ? chosenRpm : rpm + (chosenRpm - rpm) * (1 - Math.exp(-dt * 6));
       const speed = startSpeed(sinceStart, rpm), before = crank;
       crank += dt * speed * 6;
       sound.frame(speed, sinceStart < START_TIME && sinceStart, before, crank, dt);
@@ -638,7 +639,7 @@ function run(stage, data, gltf, motionData) {
     } else if (!on) sound.stop();
     running = on;
     $('run-toggle').setAttribute('aria-pressed', String(running));
-    $('rpm-wrap').hidden = $('volume-wrap').hidden = !running;
+    $('speed-wrap').hidden = $('volume-wrap').hidden = !running;
     $('status').textContent = running ? 'Engine running' : 'Engine paused';
     labelsDirty = true;
     requestRender();
@@ -668,7 +669,7 @@ function run(stage, data, gltf, motionData) {
     requestRender();
   }
 
-  const reset = () => { setRunning(false); setCrank(0); select(null); setExplode(0); setLayer('complete'); view('three-quarter'); };
+  const reset = () => { setRunning(false); setSpeed(700); setCrank(0); select(null); setExplode(0); setLayer('complete'); view('three-quarter'); };
 
   const actions = {
     choose(id) {
@@ -722,11 +723,13 @@ function run(stage, data, gltf, motionData) {
   $('reset-view').addEventListener('click', reset);
   $('run-toggle').hidden = !motion;
   $('run-toggle').addEventListener('click', () => setRunning(!running));
-  $('rpm-range').addEventListener('input', (e) => {
-    rpm = Number(e.target.value);
-    $('rpm-value').textContent = `${rpm} rpm`;
-    e.target.setAttribute('aria-valuetext', `${rpm} rpm`);
-  });
+  const setSpeed = (value) => {
+    chosenRpm = value;
+    $('speed-idle').setAttribute('aria-pressed', String(value === 700));
+    $('speed-slow').setAttribute('aria-pressed', String(value === 60));
+  };
+  $('speed-idle').addEventListener('click', () => setSpeed(700));
+  $('speed-slow').addEventListener('click', () => setSpeed(60));
   const setVolume = (percent) => {
     $('volume-range').value = percent;
     $('volume-range').setAttribute('aria-valuetext', `${percent}%`);
