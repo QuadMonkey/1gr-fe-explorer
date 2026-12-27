@@ -6,7 +6,9 @@
       ["Displacement", "3956 cc"],
       ["Bore x stroke", "94.0 x 95.0 mm"],
       ["Compression ratio", "10.4:1"],
-      ["Maximum power", "203 kW @ 5600 rpm (Toyota Japan, 2017)"],
+      ["Maximum power", "272 bhp (276 PS, 203 kW) @ 5600 rpm"],
+      ["Maximum torque", "380 N·m (280 lb-ft) @ 4400 rpm"],
+      ["Power and torque source", "Toyota Japan, 2017 FJ Cruiser"],
       ["Firing order", "1-2-3-4-5-6"],
       ["Fuel", "Unleaded regular"],
       ["Service mass with fluids", "197 kg"]
