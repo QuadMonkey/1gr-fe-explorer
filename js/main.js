@@ -578,7 +578,7 @@ function run(stage, data, gltf) {
     }
     $('layer-select').value = name;
     refresh();
-    if (explodeTarget > 0) refit();
+    refit();
     return true;
   }
 
