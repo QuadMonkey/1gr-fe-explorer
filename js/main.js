@@ -6,6 +6,7 @@ import { createStage, createMaterial } from './scene.js';
 import { createPicker } from './picking.js';
 import { createLabels } from './labels.js';
 import { createDirectory, createInfoPanel } from './ui.js';
+import { createMotion } from './motion.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,7 +26,8 @@ const LAYERS = {
   'without-cover': (d) => [d.id === 'engine_cover', false],
   bare: (d) => [['accessories', 'intake', 'fuel', 'electrical'].includes(d.category)
     || ['coolant_hoses', 'ps_pipes', 'cooling_fan', 'fan_clutch', 'engine_cover'].includes(d.id), false],
-  internals: (d) => [d.layer === 'external', false],
+  // these sit round the cylinders and would hide the pistons
+  internals: (d) => [d.layer === 'external' || ['water_jacket_spacer', 'head_gaskets', 'knock_sensors'].includes(d.id), false],
 };
 
 // Exploded travel of one part for global amount t: nothing before `stage`, then smoothstep.
@@ -144,10 +146,13 @@ async function start() {
     return fail(error.status === 404 ? 'A model file is missing.' : 'The model files could not be read.',
       `${error.message}. The app needs app/assets/engine.glb and app/assets/components.json. Build the model (model/build.py with --glb app/assets/engine.glb), then try again.`);
   }
-  run(stage, data, gltf);
+  // Optional: without it the model is the same, only still.
+  let motion = null;
+  try { motion = await (await request('assets/motion.json')).json(); } catch (error) { console.warn(error); }
+  run(stage, data, gltf, motion);
 }
 
-function run(stage, data, gltf) {
+function run(stage, data, gltf, motionData) {
   const { renderer, scene, camera, composer, outline } = stage;
   const canvas = renderer.domElement;
   const root = gltf.scene;
@@ -166,11 +171,26 @@ function run(stage, data, gltf) {
     // A part on both banks travels as two mirrored groups but stays one component.
     let groups = [node];
     if (d.mirror) {
-      const originals = [];
-      node.traverse((mesh) => { if (mesh.isMesh) originals.push(mesh); });
+      // Moving pieces (`id__key`) keep their own node: whole into its bank, halved only if it straddles.
+      const pieces = node.children.filter((c) => c.name.startsWith(`${d.id}__`));
+      const units = (pieces.length ? pieces : [node]).map((unit) => {
+        const originals = [];
+        unit.traverse((mesh) => { if (mesh.isMesh) originals.push(mesh); });
+        return { unit, originals, box: new THREE.Box3().setFromObject(unit) };
+      });
       groups = [new THREE.Group(), new THREE.Group()];
-      for (const mesh of originals) {
-        splitByBank(mesh).forEach((half, side) => { if (half) groups[side].add(half); });
+      for (const { unit, originals, box } of units) {
+        if (pieces.length && (box.min.x >= 0 || box.max.x <= 0)) { groups[box.min.x >= 0 ? 0 : 1].add(unit); continue; }
+        const holders = groups.map((group) => {
+          if (!pieces.length) return group;
+          const holder = new THREE.Group();
+          holder.name = unit.name;
+          return holder;
+        });
+        for (const mesh of originals) {
+          splitByBank(mesh).forEach((half, side) => { if (half) holders[side].add(half); });
+        }
+        if (pieces.length) holders.forEach((holder, side) => { if (holder.children.length) groups[side].add(holder); });
       }
       node.clear();
       // a single-mesh node is itself the mesh, which cannot be emptied
@@ -212,6 +232,15 @@ function run(stage, data, gltf) {
   if (!parts.length) return fail('The model does not match the component data.', 'No top-level node name in engine.glb equals a component id in components.json.');
   for (const [name, node] of nodes) { console.warn(`No component data for node ${name}`); node.visible = false; }
   const byId = new Map(parts.map((p) => [p.data.id, p]));
+
+  let motion = null, running = false, crank = 0, rpm = 60;
+  try {
+    if (motionData) motion = createMotion(motionData, parts);
+    motion?.set(0);
+  } catch (error) {
+    console.warn(error);
+    motion = null;
+  }
 
   const picker = createPicker(renderer, scene, camera, parts);
   const hidden = new Set();
@@ -364,6 +393,12 @@ function run(stage, data, gltf) {
     last = now;
     let busy = controls.update(now) || controls.moving;
     if (stepExplode(dt)) busy = true;
+    if (running) {
+      crank += dt * rpm * 6;
+      motion.set(crank);
+      shadowDirty = true;
+    }
+    const moving = busy || running;
 
     const inset = insets();
     for (const [axis, goal] of [['x', Math.round((inset.left - inset.right) / 2)], ['y', Math.round((inset.top - inset.bottom) / 2)]]) {
@@ -386,10 +421,10 @@ function run(stage, data, gltf) {
     camera.setViewOffset(width, height, -offset.x, -offset.y, width, height);
 
     // Drop resolution and AO while moving if frames are slow; refine once still.
-    if (busy && interval < 100) average += (interval - average) * 0.1;
-    if (busy && average > 24) slow = true;
+    if (moving && interval < 100) average += (interval - average) * 0.1;
+    if (moving && average > 24) slow = true;
     const ratio = Math.min(devicePixelRatio || 1, 2);
-    stage.setQuality(busy && slow ? Math.min(ratio, 1) * 0.8 : ratio, !(busy && slow), width, height);
+    stage.setQuality(moving && slow ? Math.min(ratio, 1) * 0.8 : ratio, !(moving && slow), width, height);
     const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
     const heading = Math.atan2(-right.z, right.x);
     if (yaw === null || Math.abs(Math.atan2(Math.sin(heading - yaw), Math.cos(heading - yaw))) > 0.01) {
@@ -422,10 +457,9 @@ function run(stage, data, gltf) {
     if (busy) {
       clearTimeout(settle);
       settle = setTimeout(() => { labelsDirty = true; requestRender(); }, 160);
-      requestRender();
-    } else {
-      last = 0;
     }
+    if (moving) requestRender();
+    else last = 0;
   }
 
   // ---- visibility and materials
@@ -594,6 +628,23 @@ function run(stage, data, gltf) {
     requestRender();
   }
 
+  function setRunning(on) {
+    if (!motion) return;
+    running = on;
+    $('run-toggle').setAttribute('aria-pressed', String(running));
+    $('rpm-wrap').hidden = !running;
+    $('status').textContent = running ? 'Engine running' : 'Engine paused';
+    labelsDirty = true;
+    requestRender();
+  }
+
+  function setCrank(degrees) {
+    crank = Number(degrees) || 0;
+    motion?.set(crank);
+    shadowDirty = labelsDirty = true;
+    requestRender();
+  }
+
   function setLabels(on) {
     labelsOn = on;
     labelsDirty = true;
@@ -611,7 +662,7 @@ function run(stage, data, gltf) {
     requestRender();
   }
 
-  const reset = () => { select(null); setExplode(0); setLayer('complete'); view('three-quarter'); };
+  const reset = () => { setRunning(false); setCrank(0); select(null); setExplode(0); setLayer('complete'); view('three-quarter'); };
 
   const actions = {
     choose(id) {
@@ -663,6 +714,19 @@ function run(stage, data, gltf) {
   $('explode-range').addEventListener('input', (e) => setExplode(e.target.value / 100));
   $('labels-toggle').addEventListener('click', () => setLabels(!labelsOn));
   $('reset-view').addEventListener('click', reset);
+  $('run-toggle').hidden = !motion;
+  $('run-toggle').addEventListener('click', () => setRunning(!running));
+  $('rpm-range').addEventListener('input', (e) => {
+    rpm = Number(e.target.value);
+    $('rpm-value').textContent = `${rpm} rpm`;
+    e.target.setAttribute('aria-valuetext', `${rpm} rpm`);
+  });
+  // no frames while the tab is hidden; carry on from the same pose when it comes back
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return requestRender();
+    cancelAnimationFrame(frame);
+    frame = last = 0;
+  });
   $('help-button').addEventListener('click', () => $('help-dialog').showModal());
   $('help-close').addEventListener('click', () => $('help-dialog').close());
   controls.addEventListener('start', () => setHover(null, null));
@@ -702,6 +766,7 @@ function run(stage, data, gltf) {
       ArrowUp: () => controls.rotateBy(0, -step), ArrowDown: () => controls.rotateBy(0, step),
       '+': () => controls.zoomBy(0.85), '=': () => controls.zoomBy(0.85), '-': () => controls.zoomBy(1.18),
       r: reset, R: reset,
+      p: () => e.repeat || setRunning(!running), P: () => e.repeat || setRunning(!running),
     };
     if (keys[e.key]) { e.preventDefault(); keys[e.key](); }
   });
@@ -729,7 +794,10 @@ function run(stage, data, gltf) {
     explode: setExplode,
     setLayer,
     view,
+    run: (on) => { setRunning(!!on); return running; },
+    crank: setCrank,
     state: () => ({
+      running, crank: ((crank % 720) + 720) % 720, rpm,
       selected: selected?.data.id ?? null,
       hovered: hovered?.data.id ?? null,
       isolated: isolated?.data.id ?? null,

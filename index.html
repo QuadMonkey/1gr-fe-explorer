@@ -122,6 +122,12 @@
           <input id="explode-range" type="range" min="0" max="100" value="100" step="1" aria-label="Explosion amount">
           <output id="explode-value" for="explode-range">100</output>
         </label>
+        <button id="run-toggle" class="bar-button" aria-pressed="false" title="Run or pause the engine (P)" hidden>Run</button>
+        <label id="rpm-wrap" class="explode-control" hidden>
+          <span class="sr-only">Crank speed</span>
+          <input id="rpm-range" type="range" min="10" max="600" value="60" step="10" aria-label="Crank speed" aria-valuetext="60 rpm">
+          <output id="rpm-value" class="rpm-value" for="rpm-range">60 rpm</output>
+        </label>
         <button id="labels-toggle" class="bar-button" aria-pressed="false">Labels</button>
         <button id="reset-view" class="bar-button" aria-label="Reset camera view" title="Reset view (R)">Reset</button>
       </div>
@@ -164,6 +170,7 @@
         <div><dt>See-through parts</dt><dd>Clickable where nothing solid is in front</dd></div>
         <div><dt>Engine specifications</dt><dd>Click the 1GR-FE name</dd></div>
         <div><dt>Rotate / zoom</dt><dd>Arrow keys / + and −</dd></div>
+        <div><dt>Run / pause engine</dt><dd>P</dd></div>
         <div><dt>Reset view</dt><dd>R</dd></div>
         <div><dt>Clear selection</dt><dd>Escape or empty click</dd></div>
       </dl>
