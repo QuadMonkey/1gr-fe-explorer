@@ -18,6 +18,7 @@ Runs in your browser, with nothing to install. The engine is a 34 MB download.
 - **Service notes** on many parts, such as fluid capacities and what to check.
 - Free rotation in every direction, preset views, name labels and a searchable parts list.
 - Isolate, hide or see through any part.
+- **Quality button**: High is the sharpest; Fast is smoother on slower computers and phones.
 
 | Internals | Exploded | Part information |
 |---|---|---|

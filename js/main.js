@@ -342,7 +342,7 @@ function run(stage, data, gltf, motionData) {
   }
 
   // ---- render loop: frames only happen when something asks for one
-  let frame = 0, last = 0, average = 16, slow = false, settle = 0, frames = 0;
+  let frame = 0, last = 0, fast = false, settle = 0, frames = 0;
   function requestRender() {
     if (!frame) frame = requestAnimationFrame(tick);
   }
@@ -389,7 +389,6 @@ function run(stage, data, gltf, motionData) {
   function tick(now) {
     frame = 0;
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
-    const interval = now - last;
     last = now;
     let busy = controls.update(now) || controls.moving;
     if (stepExplode(dt)) busy = true;
@@ -398,7 +397,6 @@ function run(stage, data, gltf, motionData) {
       motion.set(crank);
       shadowDirty = true;
     }
-    const moving = busy || running;
 
     const inset = insets();
     for (const [axis, goal] of [['x', Math.round((inset.left - inset.right) / 2)], ['y', Math.round((inset.top - inset.bottom) / 2)]]) {
@@ -420,11 +418,9 @@ function run(stage, data, gltf, motionData) {
     camera.far = distance + span * 3;
     camera.setViewOffset(width, height, -offset.x, -offset.y, width, height);
 
-    // Drop resolution and AO while moving if frames are slow; refine once still.
-    if (moving && interval < 100) average += (interval - average) * 0.1;
-    if (moving && average > 24) slow = true;
+    // The visitor picks the quality. It never changes with movement, which looked blurred.
     const ratio = Math.min(devicePixelRatio || 1, 2);
-    stage.setQuality(moving && slow ? Math.min(ratio, 1) * 0.8 : ratio, !(moving && slow), width, height);
+    stage.setQuality(fast ? Math.min(ratio, 1) : ratio, !fast, width, height);
     const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
     const heading = Math.atan2(-right.z, right.x);
     if (yaw === null || Math.abs(Math.atan2(Math.sin(heading - yaw), Math.cos(heading - yaw))) > 0.01) {
@@ -458,7 +454,7 @@ function run(stage, data, gltf, motionData) {
       clearTimeout(settle);
       settle = setTimeout(() => { labelsDirty = true; requestRender(); }, 160);
     }
-    if (busy || running) requestRender(); // busy may have been set after `moving` was read
+    if (busy || running) requestRender();
     else last = 0;
   }
 
@@ -727,6 +723,16 @@ function run(stage, data, gltf, motionData) {
     cancelAnimationFrame(frame);
     frame = last = 0;
   });
+  const setFast = (on) => {
+    fast = on;
+    $('quality-button').textContent = `Quality: ${fast ? 'Fast' : 'High'}`;
+    requestRender();
+  };
+  try { setFast(localStorage.getItem('quality') === 'fast'); } catch { /* storage blocked: stay on High */ }
+  $('quality-button').addEventListener('click', () => {
+    setFast(!fast);
+    try { localStorage.setItem('quality', fast ? 'fast' : 'high'); } catch { /* lasts for this visit only */ }
+  });
   $('help-button').addEventListener('click', () => $('help-dialog').showModal());
   $('help-close').addEventListener('click', () => $('help-dialog').close());
   controls.addEventListener('start', () => setHover(null, null));
@@ -779,8 +785,6 @@ function run(stage, data, gltf, motionData) {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     labelsDirty = true;
-    average = 16;
-    slow = false;
     if (api.ready && explodeTarget > 0) refit(0);
     requestRender();
   }

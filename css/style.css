@@ -106,7 +106,7 @@ button { border: 0; }
 .quiet-button:hover { color: var(--text); border-color: var(--line-strong); }
 .directory-toggle { position: absolute; z-index: 5; left: 25px; top: 108px; transform: translateY(-52px); opacity: 0; pointer-events: none; transition: opacity 150ms ease, transform 180ms ease; }
 .directory-toggle.is-visible { transform: translateY(0); opacity: 1; pointer-events: auto; }
-.help-button { position: absolute; z-index: 5; right: 24px; top: 26px; }
+.top-buttons { position: absolute; z-index: 5; right: 24px; top: 26px; display: flex; gap: 8px; }
 
 .info-panel {
   position: absolute;
@@ -207,7 +207,7 @@ button { border: 0; }
 @media (max-width: 760px) {
   .wordmark { top: 20px; left: 18px; }
   .wordmark-title { font-size: 21px; }
-  .help-button { top: 18px; right: 16px; }
+  .top-buttons { top: 18px; right: 16px; }
   .directory { top: 90px; left: 12px; max-height: calc(100% - 222px); width: min(300px, calc(100vw - 24px)); }
   .directory-toggle { top: 92px; left: 14px; }
   .info-panel { top: 76px; right: 12px; bottom: 132px; }
