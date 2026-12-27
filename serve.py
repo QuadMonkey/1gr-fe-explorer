@@ -1,5 +1,6 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.request import urlopen
 import sys
 import webbrowser
 
@@ -27,12 +28,25 @@ class ExplorerHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
+def already_running():
+    try:
+        with urlopen("http://127.0.0.1:8123", timeout=5) as page:
+            return b"1GR-FE" in page.read()
+    except OSError:
+        return False
+
+
 if __name__ == "__main__":
     ThreadingHTTPServer.allow_reuse_address = False  # Windows would let two servers share a port
     try:
         server = ThreadingHTTPServer(("127.0.0.1", 8123), ExplorerHandler)
     except OSError as error:
-        sys.exit(f"Could not open port 8123 (is the Explorer already running?): {error}")
+        if already_running():
+            print("The Explorer is already running: http://localhost:8123")
+            if "--open" in sys.argv:
+                webbrowser.open("http://localhost:8123")
+            sys.exit()
+        sys.exit(f"Could not start: another program is using port 8123. {error}")
     print("1GR-FE Explorer: http://localhost:8123", flush=True)
     if "--open" in sys.argv:
         webbrowser.open("http://localhost:8123")
