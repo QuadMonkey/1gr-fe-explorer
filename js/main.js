@@ -25,7 +25,7 @@ const LAYERS = {
   'without-cover': (d) => [d.id === 'engine_cover', false],
   bare: (d) => [['accessories', 'intake', 'fuel', 'electrical'].includes(d.category)
     || ['coolant_hoses', 'ps_pipes', 'cooling_fan', 'fan_clutch', 'engine_cover'].includes(d.id), false],
-  internals: (d) => [false, d.layer === 'external'],
+  internals: (d) => [d.layer === 'external', false],
 };
 
 // Exploded travel of one part for global amount t: nothing before `stage`, then smoothstep.
