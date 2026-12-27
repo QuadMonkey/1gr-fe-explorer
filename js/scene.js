@@ -27,6 +27,7 @@ const MATERIALS = {
   gasket: [0x3c4146, 0.4, 0.6, 0],
   label_white: [0xdcdcd6, 0, 0.6, 0],
   orange: [0xd4641c, 0, 0.45, 3],
+  yellow: [0xe5b013, 0, 0.4, 3],
 };
 
 // frequency (per scene unit = 100 mm), bump height, roughness variation
