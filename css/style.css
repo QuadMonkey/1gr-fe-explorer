@@ -45,6 +45,7 @@ button { border: 0; }
 .wordmark:hover .wordmark-title { color: var(--accent); }
 .info-panel.is-engine :is(.confidence, .accuracy, .info-actions, .info-section:not(#specs-section)) { display: none; }
 .wordmark-title { font-size: 25px; font-weight: 600; letter-spacing: 0.075em; line-height: 1.1; }
+.wordmark-vehicle { font-size: 0.64em; font-weight: 500; letter-spacing: 0.035em; }
 .wordmark-subtitle { color: var(--muted); font-size: 12px; letter-spacing: 0.035em; margin-top: 6px; }
 .eyebrow { display: block; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
 
@@ -209,9 +210,10 @@ button { border: 0; }
 @media (max-width: 760px) {
   .wordmark { top: 20px; left: 18px; }
   .wordmark-title { font-size: 21px; }
+  .wordmark-vehicle { display: block; margin-top: 4px; }
   .top-buttons { top: 18px; right: 16px; }
-  .directory { top: 90px; left: 12px; max-height: calc(100% - 222px); width: min(300px, calc(100vw - 24px)); }
-  .directory-toggle { top: 92px; left: 14px; }
+  .directory { top: 100px; left: 12px; max-height: calc(100% - 232px); width: min(300px, calc(100vw - 24px)); }
+  .directory-toggle { top: 102px; left: 14px; }
   .info-panel { top: 76px; right: 12px; bottom: 132px; }
   .control-dock { bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100vw - 20px); width: calc(100vw - 20px); }
   .control-bar { flex-wrap: wrap; justify-content: center; min-height: 48px; padding: 5px; white-space: normal; }
