@@ -14,7 +14,7 @@ Runs in your browser, with nothing to install. The engine is a 34 MB download.
 - **Click any part** to read what it does, how it works, where it sits and what it connects to.
 - **Exploded view** with a slider, separating each cylinder bank along its own axis.
 - **Internals view** that hides the outer parts and shows only what is inside.
-- **Run the engine**: crank, pistons, valves, chains and belt all move in time, from 10 to 600 rpm.
+- **Run the engine**: crank, pistons, valves, chains and belt all move in time, from slow motion up to idle, with sound. The volume slider goes down to silent.
 - **Service notes** on many parts, such as fluid capacities and what to check.
 - Free rotation in every direction, preset views, name labels and a searchable parts list.
 - Isolate, hide or see through any part.
@@ -45,6 +45,10 @@ Secondary air injection is modelled because it appears on photographed FJ Cruise
 ## How it is made
 
 The engine was modelled with Python scripts in [Blender](https://www.blender.org/) and is shown with [Three.js](https://threejs.org/). It was built with AI tools: Claude and Kimi.
+
+## Sound
+
+The start and idle are a real recording of a different car, a 2004 Saturn Vue, slowed to match a V6. It is [Car Engine Start](https://freesound.org/s/405322/) by tbsounddesigns, released as CC0 (public domain). The slow-motion thumps are made by the app.
 
 ## Licence
 

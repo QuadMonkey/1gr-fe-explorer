@@ -7,6 +7,7 @@ import { createPicker } from './picking.js';
 import { createLabels } from './labels.js';
 import { createDirectory, createInfoPanel } from './ui.js';
 import { createMotion } from './motion.js';
+import { createSound, startSpeed, START_TIME } from './sound.js';
 
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -233,7 +234,9 @@ function run(stage, data, gltf, motionData) {
   for (const [name, node] of nodes) { console.warn(`No component data for node ${name}`); node.visible = false; }
   const byId = new Map(parts.map((p) => [p.data.id, p]));
 
-  let motion = null, running = false, crank = 0, rpm = 60;
+  let motion = null, running = false, crank = 0, rpm = 700, sinceStart = 0;
+  const sound = motionData && createSound(request('assets/engine.wav').then((r) => r.arrayBuffer()));
+  const soundFailed = (error) => console.warn('No engine sound:', error);
   try {
     if (motionData) motion = createMotion(motionData, parts);
     motion?.set(0);
@@ -393,7 +396,10 @@ function run(stage, data, gltf, motionData) {
     let busy = controls.update(now) || controls.moving;
     if (stepExplode(dt)) busy = true;
     if (running) {
-      crank += dt * rpm * 6;
+      sinceStart += dt;
+      const speed = startSpeed(sinceStart, rpm), before = crank;
+      crank += dt * speed * 6;
+      sound.frame(speed, sinceStart < START_TIME && sinceStart, before, crank, dt);
       motion.set(crank);
       shadowDirty = true;
     }
@@ -626,9 +632,13 @@ function run(stage, data, gltf, motionData) {
 
   function setRunning(on) {
     if (!motion) return;
+    if (on && !running) {
+      sinceStart = 0;
+      sound.start().catch(soundFailed);
+    } else if (!on) sound.stop();
     running = on;
     $('run-toggle').setAttribute('aria-pressed', String(running));
-    $('rpm-wrap').hidden = !running;
+    $('rpm-wrap').hidden = $('volume-wrap').hidden = !running;
     $('status').textContent = running ? 'Engine running' : 'Engine paused';
     labelsDirty = true;
     requestRender();
@@ -717,9 +727,22 @@ function run(stage, data, gltf, motionData) {
     $('rpm-value').textContent = `${rpm} rpm`;
     e.target.setAttribute('aria-valuetext', `${rpm} rpm`);
   });
+  const setVolume = (percent) => {
+    $('volume-range').value = percent;
+    $('volume-range').setAttribute('aria-valuetext', `${percent}%`);
+    sound?.setVolume(percent / 100);
+  };
+  let volume = 70;
+  try { volume = Number(localStorage.getItem('volume') ?? volume); } catch { /* storage blocked */ }
+  setVolume(volume);
+  $('volume-range').addEventListener('input', (e) => {
+    setVolume(e.target.value);
+    try { localStorage.setItem('volume', e.target.value); } catch { /* lasts for this visit only */ }
+  });
   // no frames while the tab is hidden; carry on from the same pose when it comes back
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) return requestRender();
+    if (!document.hidden) { sound?.resume(); return requestRender(); }
+    sound?.suspend();
     cancelAnimationFrame(frame);
     frame = last = 0;
   });
@@ -802,6 +825,7 @@ function run(stage, data, gltf, motionData) {
     view,
     run: (on) => { setRunning(!!on); return running; },
     crank: setCrank,
+    sound,
     state: () => ({
       running, crank: ((crank % 720) + 720) % 720, rpm,
       selected: selected?.data.id ?? null,

@@ -125,8 +125,12 @@
         <button id="run-toggle" class="bar-button" aria-pressed="false" title="Run or pause the engine (P)" hidden>Run</button>
         <label id="rpm-wrap" class="explode-control" hidden>
           <span class="sr-only">Crank speed</span>
-          <input id="rpm-range" type="range" min="10" max="600" value="60" step="10" aria-label="Crank speed" aria-valuetext="60 rpm">
-          <output id="rpm-value" class="rpm-value" for="rpm-range">60 rpm</output>
+          <input id="rpm-range" type="range" min="10" max="700" value="700" step="10" aria-label="Crank speed" aria-valuetext="700 rpm">
+          <output id="rpm-value" class="rpm-value" for="rpm-range">700 rpm</output>
+        </label>
+        <label id="volume-wrap" class="explode-control volume-control" title="Volume" hidden>
+          <span>Volume</span>
+          <input id="volume-range" type="range" min="0" max="100" value="70" step="5" aria-label="Engine sound volume">
         </label>
         <button id="labels-toggle" class="bar-button" aria-pressed="false">Labels</button>
         <button id="reset-view" class="bar-button" aria-label="Reset camera view" title="Reset view (R)">Reset</button>
