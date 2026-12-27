@@ -458,7 +458,7 @@ function run(stage, data, gltf, motionData) {
       clearTimeout(settle);
       settle = setTimeout(() => { labelsDirty = true; requestRender(); }, 160);
     }
-    if (moving) requestRender();
+    if (busy || running) requestRender(); // busy may have been set after `moving` was read
     else last = 0;
   }
 
@@ -737,7 +737,7 @@ function run(stage, data, gltf, motionData) {
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   const pickAt = (at) => picker.pick(at.x, at.y, width, height, offset);
-  let press = null;
+  let press = null, clicked = null;
   canvas.addEventListener('pointerdown', (e) => {
     document.activeElement?.blur(); // so arrow keys drive the camera again, without a focus ring on the canvas
     press = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, moved: false } : null;
@@ -747,14 +747,16 @@ function run(stage, data, gltf, motionData) {
     if (e.pointerType === 'mouse' && !e.buttons) { pointer = local(e); requestRender(); }
   });
   canvas.addEventListener('pointerup', (e) => {
-    if (press && !press.moved && e.isPrimary && e.button === 0) select(pickAt(local(e))?.data.id ?? null);
+    if (press && !press.moved && e.isPrimary && e.button === 0) {
+      // The view slides when the panel opens, so the second click of a double-click keeps the first one's part.
+      const again = clicked && e.timeStamp - clicked.time < 500 && Math.hypot(e.clientX - clicked.x, e.clientY - clicked.y) < 6;
+      if (!again) select(pickAt(local(e))?.data.id ?? null);
+      clicked = again ? null : { x: e.clientX, y: e.clientY, time: e.timeStamp };
+    }
     press = null;
   });
   canvas.addEventListener('pointerleave', () => { pointer = null; setHover(null, null); });
-  canvas.addEventListener('dblclick', (e) => {
-    const part = pickAt(local(e));
-    if (part) select(part.data.id, { focus: true });
-  });
+  canvas.addEventListener('dblclick', () => selected && select(selected.data.id, { focus: true }));
 
   addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey || $('help-dialog').open) return;
@@ -815,7 +817,8 @@ function run(stage, data, gltf, motionData) {
       const hits = [];
       for (let p = 0; p < w * h; p++) if (pixels[p * 4] === want) hits.push(p);
       if (!want || !hits.length) return null;
-      const p = hits[hits.length >> 1];
+      const solid = hits.filter((p) => [1, -1, w, -w].every((o) => pixels[(p + o) * 4] === want));
+      const p = (solid.length ? solid : hits)[(solid.length || hits.length) >> 1];
       return { x: ((p % w) + 0.5) / w * width, y: (1 - (Math.floor(p / w) + 0.5) / h) * height };
     },
   });
