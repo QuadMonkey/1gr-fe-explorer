@@ -1,4 +1,4 @@
-// Engine sound: a recorded start and idle, giving way to one thump per firing cylinder in slow motion.
+// Engine sound: a recorded start and idle, giving way to one puff per firing cylinder in slow motion.
 const LOOP_START = 3.92;    // seconds into engine.wav; it loops from here to its end
 const RECORDED_RPM = 1000;  // crank speed at which a V6 fires as often as the recorded idle (50 Hz)
 
@@ -21,32 +21,36 @@ export function firings(from, to) {
   return out;
 }
 
-// 0 = separate thumps, 1 = the recording
+// 0 = separate puffs, 1 = the recording
 export const blend = (rpm) => Math.min(1, Math.max(0, (rpm - 250) / 200));
 
-function thumpBuffer(ctx) {
-  const buffer = ctx.createBuffer(1, ctx.sampleRate * 0.22, ctx.sampleRate), data = buffer.getChannelData(0);
-  let noise = 0, phase = 0;
+// One soft puff of air: it swells and fades, because a sudden start sounds like engine knock.
+export function puffBuffer(ctx) {
+  const length = 0.3;
+  const buffer = ctx.createBuffer(1, ctx.sampleRate * length, ctx.sampleRate), data = buffer.getChannelData(0);
+  const soften = 1 - Math.exp(-2 * Math.PI * 320 / ctx.sampleRate); // two low-pass steps at 320 Hz
+  let once = 0, twice = 0;
   for (let i = 0; i < data.length; i++) {
     const t = i / ctx.sampleRate;
-    phase += 2 * Math.PI * (60 + 90 * Math.exp(-t * 40)) / ctx.sampleRate;
-    noise += (Math.random() * 2 - 1 - noise) * 0.08;
-    data[i] = (1 - Math.exp(-t * 900)) * Math.exp(-t * 24) * (0.5 * Math.sin(phase) + 0.2 * Math.sin(2 * phase) + 0.9 * noise);
+    once += (Math.random() * 2 - 1 - once) * soften;
+    twice += (once - twice) * soften;
+    const swell = Math.sin(Math.PI * Math.sqrt(t / length)) ** 2;
+    data[i] = swell * (1.6 * twice + 0.08 * Math.sin(2 * Math.PI * 58 * t));
   }
   return buffer;
 }
 
 export function createSound(bytes) {
-  let ctx = null, master, idle, thumps, recording = null, thump, source = null, volume = 0;
+  let ctx = null, master, idle, puffs, recording = null, puff, source = null, volume = 0;
 
   async function open() {
     ctx = new AudioContext();
-    [master, idle, thumps] = [ctx.createGain(), ctx.createGain(), ctx.createGain()];
+    [master, idle, puffs] = [ctx.createGain(), ctx.createGain(), ctx.createGain()];
     idle.connect(master);
-    thumps.connect(master);
+    puffs.connect(master);
     master.connect(ctx.destination);
     master.gain.value = 0;
-    thump = thumpBuffer(ctx);
+    puff = puffBuffer(ctx);
     recording = await ctx.decodeAudioData(await bytes);
   }
   let opening = null, wanted = 0;
@@ -85,12 +89,12 @@ export function createSound(bytes) {
       if (!source) return;
       const full = starting ? Math.max(blend(rpm), 1 - Math.max(0, starting - 1)) : blend(rpm);
       glide(idle.gain, full);
-      glide(thumps.gain, 1 - full);
+      glide(puffs.gain, 1 - full);
       glide(source.playbackRate, starting && starting < 0.6 ? 1 : Math.max(0.3, rpm / RECORDED_RPM));
       if (full === 1) return;
       for (const at of firings(from, to)) {
-        const hit = new AudioBufferSourceNode(ctx, { buffer: thump });
-        hit.connect(thumps);
+        const hit = new AudioBufferSourceNode(ctx, { buffer: puff });
+        hit.connect(puffs);
         hit.start(ctx.currentTime + (at - from) / (to - from) * dt); // spaced within the frame, so the beat stays even
       }
     },

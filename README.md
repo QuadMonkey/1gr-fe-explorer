@@ -48,7 +48,7 @@ The engine was modelled with Python scripts in [Blender](https://www.blender.org
 
 ## Sound
 
-The start and idle are a real recording of a different car, a 2004 Saturn Vue, slowed to match a V6. It is [Car Engine Start](https://freesound.org/s/405322/) by tbsounddesigns, released as CC0 (public domain). The slow-motion thumps are made by the app.
+The start and idle are a real recording of a different car, a 2004 Saturn Vue, slowed to match a V6. It is [Car Engine Start](https://freesound.org/s/405322/) by tbsounddesigns, released as CC0 (public domain). The slow-motion puffs are made by the app.
 
 ## Licence
 
