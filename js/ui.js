@@ -106,6 +106,10 @@ export function createInfoPanel(categories, byId, actions) {
     panel.setAttribute('aria-hidden', String(!on));
     panel.inert = !on;
   };
+  const service = el('section', 'info-section');
+  const serviceText = el('p');
+  service.append(el('h3', '', 'Service'), serviceText);
+  $('connected-section').before(service);
   const specs = (rows = []) => {
     $('specs-section').hidden = !rows.length;
     $('info-specs').replaceChildren(...rows.map(([key, value]) => {
@@ -139,6 +143,8 @@ export function createInfoPanel(categories, byId, actions) {
       list('info-purpose', d.purpose);
       list('info-how', d.how);
       list('info-location', d.location);
+      service.hidden = !d.service;
+      serviceText.textContent = d.service || '';
       const linked = (d.interacts || []).filter((id) => byId.has(id));
       $('connected-section').hidden = !linked.length;
       $('info-connected').replaceChildren(...linked.map((id) => {

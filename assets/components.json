@@ -6,10 +6,9 @@
       ["Displacement", "3956 cc"],
       ["Bore x stroke", "94.0 x 95.0 mm"],
       ["Compression ratio", "10.4:1"],
-      ["Maximum power", "194 kW / 260 hp @ 5600 rpm (SAE net)"],
-      ["Maximum torque", "367 Nm / 271 lb-ft @ 4400 rpm (SAE net)"],
+      ["Maximum power", "203 kW @ 5600 rpm (Toyota Japan, 2017)"],
       ["Firing order", "1-2-3-4-5-6"],
-      ["Fuel", "Regular fuel 87 AKI / 91 RON or higher; E20 compatible"],
+      ["Fuel", "Unleaded regular"],
       ["Service mass with fluids", "197 kg"]
     ]
   },
@@ -40,17 +39,17 @@
       "layer": "external",
       "major": true,
       "purpose": "Forms the main structure of the engine and supports the crankshaft, cylinders and cylinder heads.",
-      "how": "The aluminium V6 block contains cast-in iron cylinder liners and carries the crankshaft in main bearings. Water jackets surround the cylinders, while oil galleries distribute pressurised lubricant throughout the engine.",
+      "how": "The aluminium V6 block has cast-in iron liners and carries the crankshaft in four main bearings. Water jackets surround the bores. Oil galleries feed the moving parts.",
       "location": "At the centre and bottom of the engine, below both cylinder heads. Its front face is at the belt end.",
       "interacts": ["crankshaft", "cylinder_head_rh", "cylinder_head_lh", "oil_pan_upper", "main_bearing_caps", "knock_sensors"],
       "specs": [
-        ["Material", "Aluminium block with cast-in iron liners"],
-        ["Cylinder angle", "60° V"],
+        ["Material", "Aluminium with cast-in iron liners"],
+        ["Cylinder angle", "60°"],
         ["Bore", "94.0 mm"],
         ["Bore pitch", "105.5 mm"],
         ["Bank offset", "36.6 mm"]
       ],
-      "accuracy": "Toyota data verifies the aluminium construction and bore spacing; iron liners are secondary-source data and the casting geometry is estimated from photographs."
+      "accuracy": "Toyota data: aluminium construction, bore and stroke. Other sources: iron liners, bore pitch and bank offset. Photos: outer casting. Estimated: deck height, wall thickness and internal passages."
     },
     {
       "id": "water_jacket_spacer",
@@ -63,11 +62,13 @@
       "layer": "internal",
       "major": false,
       "purpose": "Controls coolant flow around the cylinder bores to promote even temperatures.",
-      "how": "The spacers occupy part of the water jacket and shape the coolant path around the upper cylinders. This reduces temperature differences between bores and helps control distortion.",
+      "how": "A thin open band sits in the middle and lower water jacket of each bank. It blocks some coolant flow there, which evens out bore temperatures.",
       "location": "Inside the block water jackets, around the cylinders beneath the deck surfaces.",
       "interacts": ["engine_block", "cylinder_head_rh", "cylinder_head_lh", "water_pump", "coolant_outlet"],
-      "specs": [["Introduction", "Added for 2010 to even out bore temperature"]],
-      "accuracy": "Toyota verifies their addition for 2010 and their temperature-control function; spacer shape and placement are estimated."
+      "specs": [
+        ["Introduction", "Added for 2010 to even out bore temperature"]
+      ],
+      "accuracy": "Toyota data: added for 2010, with a drawing of the shape. Photos: none found. Estimated: size, thickness and exact placement."
     },
     {
       "id": "rear_seal_retainer",
@@ -79,10 +80,10 @@
       "layer": "external",
       "major": false,
       "purpose": "Holds the rear crankshaft oil seal and closes the rear of the crankcase.",
-      "how": "The retainer positions a circular seal around the crankshaft where it leaves the block. This keeps engine oil inside while allowing the crankshaft to rotate and drive the transmission.",
+      "how": "A squarish aluminium plate holds a round seal against the back of the crankshaft. The seal keeps oil in while the crankshaft turns.",
       "location": "At the rear of the block, opposite the belt end and behind the crankshaft flange.",
       "interacts": ["engine_block", "crankshaft", "flexplate", "oil_pan_upper"],
-      "accuracy": "Photographs verify the retainer and seal arrangement; bolt positions and detailed section geometry are estimated."
+      "accuracy": "Toyota data: none. Photos: plate shape and seal opening. Estimated: bolt positions, ribs and thickness."
     },
     {
       "id": "flexplate",
@@ -94,10 +95,11 @@
       "layer": "external",
       "major": true,
       "purpose": "Transfers crankshaft torque to the transmission and provides a gear for the starter motor.",
-      "how": "The flexplate bolts to the rear crankshaft flange and to the transmission torque converter. Its flexible centre accommodates small alignment changes, while the starter pinion turns the outer ring gear to crank the engine.",
+      "how": "The plate bolts to the crankshaft and to the torque converter. The starter pinion turns its outer ring gear to crank the engine.",
       "location": "At the extreme rear of the engine, between the crankshaft flange and the transmission.",
+      "service": "The converter bolts are not all the same. A Japanese parts listing shows five of one number (90119-09027) and one of another (90119-09026).",
       "interacts": ["crankshaft", "rear_seal_retainer", "starter_motor"],
-      "accuracy": "Photographs verify the rear flexplate and starter ring-gear arrangement; diameter, thickness and tooth detail are estimated in the model."
+      "accuracy": "Toyota data: none. Photos: plate with six large holes and ring gear. Parts listing: converter bolt numbers. Estimated: diameter, thickness, hole size and teeth."
     },
     {
       "id": "oil_pan_upper",
@@ -109,11 +111,14 @@
       "layer": "external",
       "major": true,
       "purpose": "Closes the bottom of the block and forms the upper part of the engine oil reservoir.",
-      "how": "The aluminium pan seals against the block and supports the joint with the lower steel sump. It contains returning oil and provides a rigid mounting surface for the lower lubrication components.",
+      "how": "The aluminium pan bolts to the block and carries the steel lower pan. It collects returning oil and supports other lubrication parts.",
       "location": "Directly beneath the cylinder block, above the steel lower sump at the rear.",
+      "service": "Toyota's 2012 FJ Cruiser procedure shows 17 bolts and two nuts holding this pan. Keep the bolts in order, because they are not all alike.",
       "interacts": ["engine_block", "oil_pan_lower", "oil_strainer", "rear_seal_retainer"],
-      "specs": [["Material", "Aluminium"]],
-      "accuracy": "Toyota verifies the aluminium No.1 oil pan; its external shape, internal baffling and fixing details are estimated from photographs."
+      "specs": [
+        ["Material", "Aluminium"]
+      ],
+      "accuracy": "Toyota data: aluminium pan. Photos and Toyota's section drawing: outline. Estimated: depth, ribs, baffles and bolt details."
     },
     {
       "id": "oil_pan_lower",
@@ -125,15 +130,16 @@
       "layer": "external",
       "major": true,
       "purpose": "Provides the main lower reservoir for the engine oil.",
-      "how": "The pressed steel sump collects oil draining from the engine and gives the strainer a supply during cornering and braking. Its lower joint can be removed for access to the oil pickup and upper pan.",
+      "how": "The pressed steel pan is the low point where oil collects. The strainer draws from it. It comes off separately from the aluminium pan.",
       "location": "At the lowest part of the engine, beneath the rear half of the aluminium upper pan.",
+      "service": "The drain plug is here. An oil change takes 6.1 L with a new filter. Ten bolts and two nuts hold the pan.",
       "interacts": ["oil_pan_upper", "oil_strainer", "dipstick", "engine_block"],
       "specs": [
-        ["Oil capacity, dry", "6.9 L"],
-        ["Oil capacity, with filter change", "6.1 L"],
-        ["Oil capacity, without filter change", "5.7 L"]
+        ["Oil, change with filter", "6.1 L"],
+        ["Oil, change without filter", "5.7 L"],
+        ["Oil, dry engine", "6.9 L"]
       ],
-      "accuracy": "Toyota verifies the oil capacities; the sump outline, depth, pressing ribs and internal details are estimated from photographs."
+      "accuracy": "Toyota data: oil capacities and fixing count. Photos: pressed steel outline and steps. Estimated: depth and inner details."
     },
     {
       "id": "oil_strainer",
@@ -145,10 +151,10 @@
       "layer": "internal",
       "major": false,
       "purpose": "Draws oil from the sump and screens out larger debris before it reaches the oil pump.",
-      "how": "The submerged inlet passes oil through a mesh screen and into the pump pickup. The screen prevents larger particles from entering the pump while allowing oil to flow freely.",
-      "location": "Inside the oil pan, with its inlet low in the sump and its outlet connected to the pump pickup.",
+      "how": "Oil enters through a screen on the underside of a flat black plastic box. A two-bolt flange joins its outlet to the oil pump passage.",
+      "location": "Inside the oil pans, low in the sump.",
       "interacts": ["oil_pan_lower", "oil_pan_upper", "crank_sprocket_oil_pump", "engine_block"],
-      "accuracy": "Toyota data verifies the lubrication-system layout; the submerged strainer position, mesh and detailed shape are estimated."
+      "accuracy": "Toyota data: none for its shape. Photos: flat black plastic box with a two-bolt inlet flange. Estimated: size, pickup screen and seal."
     },
     {
       "id": "oil_filter_bracket",
@@ -159,11 +165,11 @@
       "confidence": "approximate",
       "layer": "external",
       "major": false,
-      "purpose": "Supports the cartridge oil filter and oil cooler, and connects their oil passages to the engine.",
-      "how": "Internal drillings direct oil to the filter and return cleaned oil to the engine galleries. The bracket also provides a rigid mounting face for the cooler and filter housing.",
-      "location": "Low on the vehicle left side at the front of the engine, beside the oil cooler.",
-      "interacts": ["oil_filter", "oil_cooler", "engine_block", "oil_pan_upper", "ps_pipes"],
-      "accuracy": "Photographs verify the low vehicle-left mounting and associated components; internal drillings, bosses and bolt details are estimated."
+      "purpose": "Holds the cartridge oil filter and connects it to the engine's oil passages.",
+      "how": "The cast housing surrounds the filter element. Internal passages send oil through the filter and back to the engine.",
+      "location": "Low on the vehicle left side at the front of the engine.",
+      "interacts": ["oil_filter", "engine_block", "oil_pan_upper"],
+      "accuracy": "Toyota data: none. Photos: housing, triangular front flange and ports. Estimated: internal drillings, bosses and bolts. The seat for an oil cooler is left off, because no cooler was found for Japanese cars."
     },
     {
       "id": "oil_filter",
@@ -175,30 +181,36 @@
       "layer": "external",
       "major": true,
       "purpose": "Removes harmful particles from the circulating engine oil.",
-      "how": "Pressurised oil passes through a replaceable element inside the cartridge housing. The plastic cap provides service access, and the drain plug and drain pipe allow oil to be drained before the housing is opened.",
+      "how": "Oil passes through a yellow paper element inside the housing. The black cap has a small drain plug, so the oil can be drained before the cap is unscrewed.",
       "location": "Low at the vehicle left front of the engine, mounted to the oil filter bracket.",
-      "interacts": ["oil_filter_bracket", "oil_cooler", "engine_block", "crank_sprocket_oil_pump"],
+      "service": "Drain through the small plug in the cap, then unscrew the cap and renew the element and O-rings. Refill to 6.1 L total.",
+      "interacts": ["oil_filter_bracket", "engine_block", "crank_sprocket_oil_pump"],
       "specs": [
         ["Filter type", "Cartridge with replaceable element"],
         ["Cap material", "Plastic"],
-        ["Oil capacity with filter change", "6.1 L"]
+        ["Oil, change with filter", "6.1 L"]
       ],
-      "accuracy": "Toyota verifies the cartridge element, plastic cap and drain fittings; external geometry follows photographs and the internal element detail is estimated."
+      "accuracy": "Toyota data: cartridge element, plastic cap and drain fittings, oil capacities. Photos: black cap and yellow element. Estimated: dimensions and pleats."
     },
     {
-      "id": "oil_cooler",
-      "name": "Oil cooler",
+      "id": "oil_feed_pipes",
+      "name": "Cylinder head oil pipes",
       "category": "lubrication",
-      "explode": [2.2, -2.6, 2],
-      "stage": 0.05,
+      "explode": [4, 2.6, 1.6],
+      "stage": 0,
+      "mirror": true,
       "confidence": "approximate",
       "layer": "external",
       "major": false,
-      "purpose": "Transfers heat from the engine oil to the coolant.",
-      "how": "Oil and coolant flow through separate passages in the heat exchanger. Heat crosses the metal dividing walls, helping the oil reach operating temperature and limiting excessive oil temperature under load.",
-      "location": "On the vehicle left side of the oil filter bracket, low at the front of the engine.",
-      "interacts": ["oil_filter_bracket", "oil_filter", "coolant_hoses", "ps_pipes"],
-      "accuracy": "Photographs verify the silver cooler and its position; the internal heat-exchanger plates and passage geometry are estimated."
+      "purpose": "Carry pressurised oil to the cylinder heads, one pipe per bank.",
+      "how": "Each steel pipe has a ring-shaped banjo fitting at both ends, held by a hollow bolt with sealing washers. Oil passes through the bolt and into the pipe. The upper end sits by the VVT-i gear, which works on oil pressure.",
+      "location": "At the front outer side of each cam cover. The left pipe runs down behind the alternator.",
+      "interacts": ["cam_cover_rh", "cam_cover_lh", "cylinder_head_rh", "cylinder_head_lh", "vvt_oil_control_valves", "alternator"],
+      "accuracy": "Parts listing: both pipe numbers, for a Japanese FJ Cruiser. Photos: pipe shape and fittings, fitted position on a related 4Runner engine. Estimated: lower end position and that the oil supplies the VVT-i system.",
+      "service": "Inspect both pipes for oil leaks at the banjo joints. Renew the sealing washers whenever a pipe is removed.",
+      "specs": [
+        ["Toyota part numbers", "15771-31010 and 15772-31010"]
+      ]
     },
     {
       "id": "dipstick",
@@ -210,10 +222,10 @@
       "layer": "external",
       "major": false,
       "purpose": "Allows the owner to check the engine oil level.",
-      "how": "The blade extends through the guide tube into the oil in the sump. With the vehicle level and the engine off, removing, wiping and reinserting the blade gives a readable oil level on its markings.",
-      "location": "On the vehicle right side, with the guide tube running down to the rear sump.",
+      "how": "The dipstick slides down a guide tube into the oil. With the car level and the engine off, wipe it, refit it and read the level.",
+      "location": "At the front right of the engine. The tube runs down the front of the right bank into the upper oil pan.",
       "interacts": ["oil_pan_lower", "oil_pan_upper", "engine_block"],
-      "accuracy": "Photographs verify the vehicle-right routing and rear-sump connection; blade markings and the tube's internal geometry are estimated."
+      "accuracy": "Toyota data: none for routing. Photos, partly from related models: yellow handle at the front right. Estimated: tube route, stay and blade."
     },
     {
       "id": "crankshaft",
@@ -225,15 +237,17 @@
       "layer": "internal",
       "major": true,
       "purpose": "Converts the pistons' reciprocating motion into useful rotating torque.",
-      "how": "The connecting rods act on offset crank throws, turning combustion force into rotation. Main journals run in the block bearings, balance weights reduce vibration, and the nose drives the oil pump, timing chain and accessory pulley.",
+      "how": "The connecting rods push on offset pins, turning piston force into rotation. Each pair of rods shares a throw with split pins. The front end drives the timing sprocket, oil pump and belt pulley.",
       "location": "Along the centre of the lower block, running from the belt end to the flexplate at the rear.",
       "interacts": ["connecting_rods", "main_bearing_caps", "crank_sprocket_oil_pump", "flexplate", "crank_pulley", "engine_block"],
       "specs": [
         ["Balance weights", "5"],
-        ["Firing order", "1-2-3-4-5-6"],
-        ["Stroke", "95.0 mm"]
+        ["Stroke", "95.0 mm"],
+        ["Main journal diameter", "72.0 mm"],
+        ["Crank pin diameter", "56.0 mm"],
+        ["Firing order", "1-2-3-4-5-6"]
       ],
-      "accuracy": "Toyota verifies the five-balance-weight design; journal sizes, counterweight profiles and oil drillings are estimated."
+      "accuracy": "Toyota data: five balance weights (2010 drawing), stroke, and journal sizes from Toyota figures for the later Land Cruiser 300 engine, from an unofficial copy. Estimated: weight profiles and oil drillings."
     },
     {
       "id": "main_bearing_caps",
@@ -248,7 +262,7 @@
       "how": "The caps clamp bearing shells around the crankshaft journals and bolt rigidly to the block. A pressurised oil film between each journal and its bearing supports the crankshaft during rotation.",
       "location": "Beneath the crankshaft inside the lower block, above the upper oil pan.",
       "interacts": ["crankshaft", "engine_block", "oil_pan_upper"],
-      "accuracy": "Photographs verify the general bottom-end arrangement; individual cap profiles, bolt bosses and bearing shells are estimated."
+      "accuracy": "Toyota data: none found for 2010 on. Photos: general bottom end only. Estimated: cap shapes, bolts and bearing shells."
     },
     {
       "id": "pistons",
@@ -261,17 +275,17 @@
       "layer": "internal",
       "major": true,
       "purpose": "Seal the cylinders, transmit combustion pressure to the connecting rods and help form the combustion chambers.",
-      "how": "Each piston moves within a cylinder liner, with its rings sealing combustion gas and controlling oil. A gudgeon pin connects it to the connecting rod, and the resin-coated skirt reduces friction against the bore.",
+      "how": "Each piston slides in its bore with rings that seal gas and control oil. A pin joins it to the rod. The skirt has a resin coating to cut friction.",
       "location": "Inside the six cylinder bores, three in each bank above the crankshaft.",
       "interacts": ["connecting_rods", "engine_block", "cylinder_head_rh", "cylinder_head_lh", "spark_plugs"],
       "specs": [
-        ["Displacement", "3956 cc"],
         ["Bore", "94.0 mm"],
         ["Stroke", "95.0 mm"],
         ["Compression ratio", "10.4:1"],
+        ["Piston pin diameter", "22.0 mm"],
         ["Skirt coating", "Resin"]
       ],
-      "accuracy": "Toyota verifies the resin-coated piston skirts and engine dimensions; piston crowns, pins and detailed ring geometry are estimated."
+      "accuracy": "Toyota data: resin-coated skirt and new crown for 2010, bore, stroke and compression ratio; piston and pin sizes from Toyota figures for the later Land Cruiser 300 engine, from an unofficial copy. Estimated: crown detail, rings and pin height."
     },
     {
       "id": "connecting_rods",
@@ -283,10 +297,15 @@
       "layer": "internal",
       "major": true,
       "purpose": "Link the pistons to the crankshaft and transmit combustion force.",
-      "how": "Each rod's small end pivots on a piston gudgeon pin, while its big end runs on a crankshaft journal. The changing rod angle converts the piston's straight-line travel into crankshaft rotation.",
+      "how": "The small end swings on the piston pin and the big end runs on a crank pin. This turns the piston's straight travel into crankshaft rotation.",
       "location": "Between the pistons and crankshaft, inside the cylinder bores and crankcase.",
       "interacts": ["pistons", "crankshaft", "engine_block"],
-      "accuracy": "The supplied Toyota data does not specify a rod length; rod length, beam section and cap geometry are estimated from photographs and drawings."
+      "accuracy": "Toyota data: big-end bore and width from Toyota figures for the later Land Cruiser 300 engine, from an unofficial copy. Length: 160 mm from aftermarket makers, not from Toyota. Photos: beam and cap shape. Estimated: section detail.",
+      "specs": [
+        ["Length between centres", "160 mm (aftermarket figure)"],
+        ["Big-end bore", "59.0 mm"],
+        ["Big-end width", "20.8 mm"]
+      ]
     },
     {
       "id": "camshafts_intake",
@@ -299,17 +318,18 @@
       "layer": "internal",
       "major": true,
       "purpose": "Open the intake valves at the required points in each combustion cycle.",
-      "how": "The primary timing drive turns each intake camshaft through its VVT-i controller. Indented-R cam lobes act on the roller rockers, while the controller varies camshaft phase to suit engine speed and load.",
+      "how": "The primary chain turns each intake camshaft through its VVT-i controller. Its lobes press the roller rockers. The controller changes the camshaft's timing as the engine runs.",
       "location": "Along the upper, valley side of each cylinder head, beneath the camshaft housings and covers.",
+      "service": "Toyota's timing guide shows marks on the sprockets and bearing caps. Line them up before refitting a camshaft.",
       "interacts": ["vvt_intake", "timing_chain_primary", "timing_chains_secondary", "rocker_arms", "valves_intake", "cam_housing_rh"],
       "specs": [
-        ["Valve gear", "DOHC, 24 valves"],
+        ["Valve gear", "DOHC, 4 valves per cylinder"],
         ["Cam lobe profile", "Indented-R"],
         ["VVT range", "40° crank angle"],
         ["Intake opens", "11 ATDC to 29 BTDC"],
         ["Intake closes", "71 to 31 ABDC"]
       ],
-      "accuracy": "Toyota verifies the valve events, VVT range and indented-R lobes; lobe form, journal detail and shaft dimensions are estimated."
+      "accuracy": "Toyota data: valve timing, VVT range and hollow-flank (indented-R) lobes. Lobe height from Toyota figures for the later Land Cruiser 300 engine, from an unofficial copy. Estimated: base circle, lift, journals and shaft detail."
     },
     {
       "id": "camshafts_exhaust",
@@ -322,17 +342,18 @@
       "layer": "internal",
       "major": true,
       "purpose": "Open the exhaust valves so spent combustion gas can leave each cylinder.",
-      "how": "A secondary chain drives each exhaust camshaft from its bank's intake camshaft. Indented-R lobes operate the roller rockers, and the exhaust VVT-i controller alters camshaft phase to improve breathing and emissions.",
+      "how": "A short secondary chain drives each exhaust camshaft from the intake camshaft beside it. Its lobes press the roller rockers, and its VVT-i controller changes the timing.",
       "location": "Along the upper, exhaust side of each cylinder head, beneath the camshaft housings and covers.",
+      "service": "Toyota's timing guide shows marks on the sprockets and bearing caps. Line them up before refitting a camshaft.",
       "interacts": ["vvt_exhaust", "timing_chains_secondary", "rocker_arms", "valves_exhaust", "cam_housing_rh", "cam_housing_lh"],
       "specs": [
-        ["Valve gear", "DOHC, 24 valves"],
+        ["Valve gear", "DOHC, 4 valves per cylinder"],
         ["Cam lobe profile", "Indented-R"],
         ["VVT range", "35° crank angle"],
         ["Exhaust opens", "60 to 25 BBDC"],
         ["Exhaust closes", "4 to 39 ATDC"]
       ],
-      "accuracy": "Toyota verifies the valve events, VVT range and indented-R lobes; lobe form, journal detail and shaft dimensions are estimated."
+      "accuracy": "Toyota data: valve timing, VVT range and hollow-flank (indented-R) lobes. Lobe height from Toyota figures for the later Land Cruiser 300 engine, from an unofficial copy. Estimated: base circle, lift, journals and shaft detail."
     },
     {
       "id": "valves_intake",
@@ -345,15 +366,17 @@
       "layer": "internal",
       "major": false,
       "purpose": "Admit the air and fuel mixture and seal the combustion chambers during compression and combustion.",
-      "how": "The intake cam lobes move the rocker arms, which push the valves open against their springs. As each lobe turns away, the spring closes the valve firmly against its seat.",
+      "how": "The camshaft moves a rocker that pushes each valve open. A spring closes it onto its seat.",
       "location": "In each cylinder head, between the intake ports and the combustion chambers.",
       "interacts": ["rocker_arms", "camshafts_intake", "cylinder_head_rh", "cylinder_head_lh", "intake_manifold_lower"],
       "specs": [
-        ["Total valve count", "24"],
-        ["Valve arrangement", "DOHC"],
-        ["Intake timing", "Opens 11 ATDC to 29 BTDC; closes 71 to 31 ABDC"]
+        ["Intake valves", "12"],
+        ["Head diameter", "38 mm (parts cross-reference)"],
+        ["Overall length", "105.85 mm"],
+        ["Stem diameter", "5.5 mm"],
+        ["Timing", "Opens 11 ATDC to 29 BTDC, closes 71 to 31 ABDC"]
       ],
-      "accuracy": "Toyota verifies the 24-valve DOHC layout and valve timing; valve sizes, stem detail and spring geometry are estimated."
+      "accuracy": "Toyota data: valve timing; stem and length from Toyota figures for the later Land Cruiser 300 engine, from an unofficial copy. Head size: 38 mm from a parts cross-reference. Estimated: seat, port position and spring shape."
     },
     {
       "id": "valves_exhaust",
@@ -366,15 +389,16 @@
       "layer": "internal",
       "major": false,
       "purpose": "Release exhaust gas from the cylinders and seal the combustion chambers during the other strokes.",
-      "how": "The exhaust cam lobes use the rocker arms to open the valves against spring pressure. The springs return each valve to its seat as cam lift falls, maintaining a gas-tight seal during combustion.",
+      "how": "The camshaft moves a rocker that pushes each valve open. A spring closes it onto its seat.",
       "location": "In each cylinder head, between the combustion chambers and the exhaust ports.",
       "interacts": ["rocker_arms", "camshafts_exhaust", "cylinder_head_rh", "cylinder_head_lh", "exhaust_manifold_rh", "exhaust_manifold_lh"],
       "specs": [
-        ["Total valve count", "24"],
-        ["Valve arrangement", "DOHC"],
-        ["Exhaust timing", "Opens 60 to 25 BBDC; closes 4 to 39 ATDC"]
+        ["Exhaust valves", "12"],
+        ["Head diameter", "30.5 mm (aftermarket figure)"],
+        ["Stem diameter", "5.5 mm"],
+        ["Timing", "Opens 60 to 25 BBDC, closes 4 to 39 ATDC"]
       ],
-      "accuracy": "Toyota verifies the 24-valve DOHC layout and valve timing; valve sizes, stem detail and spring geometry are estimated."
+      "accuracy": "Toyota data: valve timing; stem diameter from Toyota figures for the later Land Cruiser 300 engine, from an unofficial copy. Head size: 30.5 mm from an aftermarket listing. Estimated: length, seat and spring shape."
     },
     {
       "id": "rocker_arms",
@@ -387,15 +411,16 @@
       "layer": "internal",
       "major": true,
       "purpose": "Transfer camshaft motion to the valves with low friction and automatically maintained valve clearance.",
-      "how": "A needle-bearing roller on each rocker follows the cam lobe. The rocker pivots on a hydraulic lash adjuster and presses on the valve, while engine oil pressure keeps the adjuster at the correct working height.",
+      "how": "A roller on each rocker follows its cam lobe. The rocker pivots on a hydraulic adjuster and presses the valve. Oil pressure takes up the clearance.",
       "location": "Inside each cylinder head, between the camshaft lobes and the valve stems.",
+      "service": "There is no valve clearance to adjust. The hydraulic adjusters take up wear by themselves.",
       "interacts": ["camshafts_intake", "camshafts_exhaust", "valves_intake", "valves_exhaust", "cam_housing_rh", "cam_housing_lh"],
       "specs": [
         ["Construction", "Roller rocker arms with needle bearings"],
         ["Lash compensation", "Hydraulic adjusters at the rocker fulcrum"],
         ["Valve clearance adjustment", "None required"]
       ],
-      "accuracy": "Toyota verifies the needle-bearing rollers and hydraulic fulcrum adjusters; roller, adjuster and rocker geometry is estimated."
+      "accuracy": "Toyota data: roller rockers with needle bearings on hydraulic lash adjusters. Photos: part shapes. Estimated: dimensions and rocker ratio."
     },
     {
       "id": "vvt_intake",
@@ -408,16 +433,17 @@
       "layer": "internal",
       "major": true,
       "purpose": "Continuously vary intake camshaft timing to improve torque, efficiency and emissions.",
-      "how": "Oil control valves direct pressurised oil to chambers around the controller's three vanes. The resulting movement changes the camshaft's phase relative to its sprocket, and the controller locks at the most retarded position when oil pressure is insufficient.",
+      "how": "Oil from the control valves pushes on three vanes inside the controller. This turns the camshaft a little relative to its sprockets. Without oil pressure it locks fully retarded.",
       "location": "At the front of each intake camshaft, behind the timing chain cover.",
+      "service": "The sprockets carry timing marks. Toyota's timing guide shows which painted chain link goes on which mark on each bank.",
       "interacts": ["camshafts_intake", "vvt_oil_control_valves", "timing_chain_primary", "timing_chains_secondary", "vvt_sensors", "crank_sprocket_oil_pump"],
       "specs": [
-        ["Vane count", "3"],
-        ["VVT range", "40° crank angle"],
-        ["Parked position", "Most retarded"],
-        ["Oil supply", "Pressurised engine oil"]
+        ["Vanes", "3"],
+        ["Range", "40° of crank angle"],
+        ["Locked position", "Most retarded"],
+        ["Sprocket teeth", "36 primary, 24 secondary"]
       ],
-      "accuracy": "Toyota verifies the three-vane design, operating range and retarded lock position; the outer shape and internal oil passages are estimated."
+      "accuracy": "Toyota data: three vanes, range and locked position. Photos: front plate and sprockets; tooth counts counted from photos, 36 less certain. Estimated: size and oil passages."
     },
     {
       "id": "vvt_exhaust",
@@ -430,16 +456,16 @@
       "layer": "internal",
       "major": true,
       "purpose": "Continuously vary exhaust camshaft timing to improve cylinder filling and emissions control.",
-      "how": "Pressurised oil moves a four-vane controller to alter the exhaust camshaft's phase. The controller locks at the most advanced position when oil pressure is insufficient, and an assist spring helps it reach that position.",
+      "how": "Oil pushes on four vanes to change the exhaust camshaft's timing. A spring on the front helps it return to the fully advanced locked position.",
       "location": "At the front of each exhaust camshaft, behind the timing chain cover.",
       "interacts": ["camshafts_exhaust", "vvt_oil_control_valves", "timing_chains_secondary", "vvt_sensors", "crank_sprocket_oil_pump"],
       "specs": [
-        ["Vane count", "4"],
-        ["VVT range", "35° crank angle"],
-        ["Parked position", "Most advanced"],
-        ["Assistance", "Advance assist spring"]
+        ["Vanes", "4"],
+        ["Range", "35° of crank angle"],
+        ["Locked position", "Most advanced"],
+        ["Sprocket teeth", "24"]
       ],
-      "accuracy": "Toyota verifies the four-vane design, operating range, advanced lock and assist spring; the outer shape and oil passages are estimated."
+      "accuracy": "Toyota data: four vanes, range, locked position and assist spring. Photos: deep drum, spring and sprocket; teeth counted from a photo. Estimated: size and oil passages."
     },
     {
       "id": "timing_chain_primary",
@@ -451,11 +477,16 @@
       "layer": "internal",
       "major": true,
       "purpose": "Transmits crankshaft rotation to both intake camshaft controllers.",
-      "how": "A single chain links the crankshaft sprocket, an idler sprocket and the two intake VVT-i sprockets. Its tensioner and guides control slack and chain movement, preserving the required crankshaft-to-camshaft timing.",
+      "how": "One chain runs from the crank sprocket over both intake controllers and under an idler sprocket. A tensioner and guides take up slack and keep valve timing correct.",
       "location": "Behind the timing chain cover at the belt end, running across the front of both banks.",
+      "service": "Set the crank and cam marks before removing the chain. The painted links must match the sprocket marks when it goes back.",
       "interacts": ["crank_sprocket_oil_pump", "vvt_intake", "chain_tensioners_guides", "timing_chains_secondary", "timing_cover"],
-      "specs": [["Drive arrangement", "Primary chain drives both intake controllers"]],
-      "accuracy": "The chain layout is verified by Toyota manual data and later-engine photographs; link geometry and detailed clearances are estimated."
+      "specs": [
+        ["Links", "178 (parts seller figure)"],
+        ["Pitch", "9.525 mm"],
+        ["Teeth, crank / idler / intake cams", "18 / 18 / 36"]
+      ],
+      "accuracy": "Toyota data: layout and timing marks. Photos, partly from related models: route and coloured links. Link count: 178 from a parts seller. Estimated: link shape and clearances."
     },
     {
       "id": "timing_chains_secondary",
@@ -468,11 +499,16 @@
       "layer": "internal",
       "major": false,
       "purpose": "Drive each exhaust camshaft from the intake camshaft on the same bank.",
-      "how": "A short chain links the intake and exhaust VVT-i sprockets on each bank. A small tensioner controls its slack while the two VVT-i systems regulate the phase of their respective camshafts.",
+      "how": "A short chain on each bank links the intake and exhaust controllers. A small tensioner between them takes up the slack.",
       "location": "At the front of each pair of camshafts, behind the timing chain cover.",
+      "service": "Each bank has its own mark pattern. Check Toyota's timing guide before removing the chains.",
       "interacts": ["vvt_intake", "vvt_exhaust", "camshafts_intake", "camshafts_exhaust", "chain_tensioners_guides", "timing_cover"],
-      "specs": [["Arrangement", "One secondary chain per bank"]],
-      "accuracy": "Toyota data verifies one secondary chain per bank and its drive arrangement; chain links, sprocket teeth and clearances are estimated."
+      "specs": [
+        ["Links, each chain", "46 (parts seller figure)"],
+        ["Pitch", "9.525 mm"],
+        ["Teeth", "24 and 24"]
+      ],
+      "accuracy": "Toyota data: one chain per bank and timing marks. Photos: sprocket teeth. Link count: 46 from a parts seller. Estimated: link shape and clearances."
     },
     {
       "id": "chain_tensioners_guides",
@@ -484,11 +520,15 @@
       "layer": "internal",
       "major": false,
       "purpose": "Maintain timing-chain tension and guide the chains along stable paths.",
-      "how": "Oil-fed tensioners press slippers against the chain runs to take up slack. Fixed guides support the moving chains, while smaller tensioners control the secondary chains on each bank.",
+      "how": "An oil-fed tensioner presses a curved slipper on the right-hand chain run. A long guide supports the left run. Short guides sit near the idler, and each secondary chain has its own tensioner.",
       "location": "Inside the timing cover, alongside the primary and secondary chain runs.",
+      "service": "A third-party account for the related 4Runner engine shows an access panel on the timing cover for the main tensioner.",
       "interacts": ["timing_chain_primary", "timing_chains_secondary", "crank_sprocket_oil_pump", "vvt_intake", "vvt_exhaust", "timing_cover"],
-      "specs": [["Lubrication", "Engine oil feeds the chain tensioners"]],
-      "accuracy": "Toyota manual data and photographs verify the layout and oil feed; tensioner pistons, ratchets and guide cross-sections are estimated."
+      "specs": [
+        ["Lubrication", "Engine oil feeds the tensioners"],
+        ["Idler sprocket", "18 teeth"]
+      ],
+      "accuracy": "Toyota data: layout from the timing guide. Photos of genuine and related parts: shapes and idler teeth. Estimated: pistons, ratchet and cross-sections."
     },
     {
       "id": "crank_sprocket_oil_pump",
@@ -500,11 +540,16 @@
       "layer": "internal",
       "major": false,
       "purpose": "Drives the primary timing chain and pressurises the engine lubrication system.",
-      "how": "The crankshaft nose turns the timing sprocket and the oil pump rotors. The pump draws oil through the sump strainer and delivers it to the engine galleries, including the VVT-i controllers, chain tensioners, lash adjusters and piston oil jets.",
+      "how": "The crankshaft turns the timing sprocket and the inner pump rotor. The inner rotor drives an outer ring with one more lobe, which pumps oil from the strainer to the engine.",
       "location": "On the crankshaft nose at the belt end, inside the timing chain cover.",
+      "service": "With the timing cover off, the crank key lines up with a mark on the block for timing.",
       "interacts": ["crankshaft", "timing_chain_primary", "oil_strainer", "engine_block", "chain_tensioners_guides", "vvt_oil_control_valves"],
-      "specs": [["Oil feeds", "Chain tensioners, VVT controllers, lash adjusters and piston oil jets"]],
-      "accuracy": "Toyota manual data and photographs verify the crank-nose location and drive layout; rotor profiles, ports and internal clearances are estimated."
+      "specs": [
+        ["Crank sprocket", "18 teeth"],
+        ["Pump rotors", "10 inner, 11 outer lobes"],
+        ["Oil feeds", "Tensioners, VVT-i controllers, lash adjusters, piston jets"]
+      ],
+      "accuracy": "Toyota data: pump driven at the crank nose. Photos: 10 and 11 lobe rotors. Sprocket teeth: 18 from a parts seller. Estimated: rotor profiles, ports and clearances."
     },
     {
       "id": "cylinder_head_rh",
@@ -516,7 +561,7 @@
       "layer": "external",
       "major": true,
       "purpose": "Closes the vehicle-right cylinder bank and carries its combustion chambers, ports and valve gear.",
-      "how": "The head seals against the block through a steel laminate gasket. Its upright intake ports supply the taper-squish pentroof chambers, while exhaust ports and oil and coolant passages connect the valve gear to the rest of the engine.",
+      "how": "The head seals to the block through a steel gasket. It holds the valves, spark plugs and ports. Coolant and oil pass through it.",
       "location": "On the vehicle right bank, which sits slightly farther forward. It covers cylinders 1, 3 and 5.",
       "interacts": ["engine_block", "head_gaskets", "cam_housing_rh", "valves_exhaust", "exhaust_manifold_rh", "intake_manifold_lower"],
       "specs": [
@@ -525,7 +570,7 @@
         ["Combustion chamber", "Taper-squish pentroof"],
         ["Intake ports", "Upright"]
       ],
-      "accuracy": "Toyota verifies the chamber and port design; the casting shape, passage geometry and small external details are estimated from photographs."
+      "accuracy": "Toyota data: pentroof chamber, upright intake ports and 2010 section drawing. Photos, some aftermarket: ports and faces. Estimated: passages and small details."
     },
     {
       "id": "cylinder_head_lh",
@@ -537,7 +582,7 @@
       "layer": "external",
       "major": true,
       "purpose": "Closes the vehicle-left cylinder bank and carries its combustion chambers, ports and valve gear.",
-      "how": "The head seals against the block through a steel laminate gasket. Its upright intake ports supply the taper-squish pentroof chambers, while exhaust ports and oil and coolant passages connect the valve gear to the rest of the engine.",
+      "how": "The head seals to the block through a steel gasket. It holds the valves, spark plugs and ports. Coolant and oil pass through it.",
       "location": "On the vehicle left bank, set slightly behind the right bank. It covers cylinders 2, 4 and 6.",
       "interacts": ["engine_block", "head_gaskets", "cam_housing_lh", "valves_exhaust", "exhaust_manifold_lh", "intake_manifold_lower"],
       "specs": [
@@ -546,7 +591,7 @@
         ["Combustion chamber", "Taper-squish pentroof"],
         ["Intake ports", "Upright"]
       ],
-      "accuracy": "Toyota verifies the chamber and port design; the casting shape, passage geometry and small external details are estimated from photographs."
+      "accuracy": "Toyota data: pentroof chamber, upright intake ports and 2010 section drawing. Photos, some aftermarket: ports and faces. Estimated: passages and small details."
     },
     {
       "id": "head_gaskets",
@@ -562,8 +607,10 @@
       "how": "Steel laminate layers are compressed between the machined block and head faces. Shaped sealing features concentrate pressure around the bores and fluid openings while accommodating small thermal movements.",
       "location": "Between each cylinder head and its corresponding block deck surface.",
       "interacts": ["engine_block", "cylinder_head_rh", "cylinder_head_lh", "pistons"],
-      "specs": [["Construction", "Steel laminate"]],
-      "accuracy": "Toyota verifies the steel laminate construction; the layer profile, sealing beads and opening details are estimated."
+      "specs": [
+        ["Construction", "Steel laminate"]
+      ],
+      "accuracy": "Toyota data: steel laminate. Photos: gasket set. Estimated: layers, beads and hole pattern."
     },
     {
       "id": "cam_housing_rh",
@@ -575,11 +622,13 @@
       "layer": "external",
       "major": false,
       "purpose": "Supports and locates the camshafts on the vehicle-right cylinder head.",
-      "how": "The separate housing provides the upper camshaft bearing supports and encloses the working valve gear. Oil around the cam lobes and rocker assemblies lubricates their contact surfaces before draining back to the sump.",
+      "how": "The housing sits on the head and carries the camshaft bearings. Oil lubricates the cams and rockers and drains back to the sump.",
       "location": "On top of the vehicle-right cylinder head, directly beneath its camshaft cover.",
       "interacts": ["cylinder_head_rh", "cam_cover_rh", "camshafts_intake", "camshafts_exhaust", "rocker_arms"],
-      "specs": [["Construction", "Separate from the cylinder head"]],
-      "accuracy": "Toyota verifies that the camshaft housing is separate from the head; bearing supports, oil passages and external details are estimated."
+      "specs": [
+        ["Construction", "Separate from the cylinder head"]
+      ],
+      "accuracy": "Toyota data: separate from the head, with its position from the section drawing. Photos: caps and front face. Estimated: bearing supports, oil passages and detail."
     },
     {
       "id": "cam_housing_lh",
@@ -591,11 +640,13 @@
       "layer": "external",
       "major": false,
       "purpose": "Supports and locates the camshafts on the vehicle-left cylinder head.",
-      "how": "The separate housing provides the upper camshaft bearing supports and encloses the working valve gear. Oil around the cam lobes and rocker assemblies lubricates their contact surfaces before draining back to the sump.",
+      "how": "The housing sits on the head and carries the camshaft bearings. Oil lubricates the cams and rockers and drains back to the sump.",
       "location": "On top of the vehicle-left cylinder head, directly beneath its camshaft cover.",
       "interacts": ["cylinder_head_lh", "cam_cover_lh", "camshafts_intake", "camshafts_exhaust", "rocker_arms"],
-      "specs": [["Construction", "Separate from the cylinder head"]],
-      "accuracy": "Toyota verifies that the camshaft housing is separate from the head; bearing supports, oil passages and external details are estimated."
+      "specs": [
+        ["Construction", "Separate from the cylinder head"]
+      ],
+      "accuracy": "Toyota data: separate from the head, with its position from the section drawing. Photos: caps and front face. Estimated: bearing supports, oil passages and detail."
     },
     {
       "id": "cam_cover_rh",
@@ -607,11 +658,14 @@
       "layer": "external",
       "major": true,
       "purpose": "Seals the vehicle-right valve gear and supports ignition and VVT-i components.",
-      "how": "The cover retains oil around the camshafts and rockers while keeping contaminants out. An internal oil delivery pipe lubricates the rockers, and the outer surface provides mountings for coils, sensors and oil control valves.",
-      "location": "At the top of the vehicle-right cylinder head, outboard of the intake valley.",
-      "interacts": ["cam_housing_rh", "rocker_arms", "vvt_oil_control_valves", "vvt_sensors", "ignition_coils", "air_injection"],
-      "specs": [["Internal lubrication", "Oil delivery pipe inside each cam cover lubricates the rockers"]],
-      "accuracy": "Toyota verifies the internal oil delivery pipe; photographs guide the external form and the internal ribs and fittings are estimated."
+      "how": "The cover keeps oil in and dirt out. A pipe inside it sprays oil on the rockers. It carries the coils, sensors, oil control valves and air injection valve.",
+      "location": "On top of the right camshaft housing.",
+      "service": "The cover gasket (Toyota 11213-31050) and spark plug tube seals are separate service parts.",
+      "interacts": ["cam_housing_rh", "rocker_arms", "vvt_oil_control_valves", "vvt_sensors", "ignition_coils", "air_injection", "oil_feed_pipes"],
+      "specs": [
+        ["Internal lubrication", "Oil delivery pipe inside each cam cover lubricates the rockers"]
+      ],
+      "accuracy": "Toyota data: oil delivery pipe inside. Parts listing: gasket number. Photos: outer shape. Estimated: inner ribs, baffles and fittings."
     },
     {
       "id": "cam_cover_lh",
@@ -623,11 +677,14 @@
       "layer": "external",
       "major": true,
       "purpose": "Seals the vehicle-left valve gear and supports ignition and VVT-i components.",
-      "how": "The cover retains oil around the camshafts and rockers while keeping contaminants out. An internal oil delivery pipe lubricates the rockers, and the outer surface provides mountings for coils, sensors and oil control valves.",
-      "location": "At the top of the vehicle-left cylinder head, outboard of the intake valley.",
-      "interacts": ["cam_housing_lh", "rocker_arms", "vvt_oil_control_valves", "vvt_sensors", "ignition_coils", "air_injection"],
-      "specs": [["Internal lubrication", "Oil delivery pipe inside each cam cover lubricates the rockers"]],
-      "accuracy": "Toyota verifies the internal oil delivery pipe; photographs guide the external form and the internal ribs and fittings are estimated."
+      "how": "The cover keeps oil in and dirt out. A pipe inside it sprays oil on the rockers. It carries the coils, sensors, oil control valves and air injection valve.",
+      "location": "On top of the left camshaft housing.",
+      "service": "The cover gasket (Toyota 11214-31030) and spark plug tube seals are separate service parts.",
+      "interacts": ["cam_housing_lh", "rocker_arms", "vvt_oil_control_valves", "vvt_sensors", "ignition_coils", "air_injection", "oil_feed_pipes"],
+      "specs": [
+        ["Internal lubrication", "Oil delivery pipe inside each cam cover lubricates the rockers"]
+      ],
+      "accuracy": "Toyota data: oil delivery pipe inside. Parts listing: gasket number. Photos: outer shape. Estimated: inner ribs, baffles and fittings."
     },
     {
       "id": "timing_cover",
@@ -639,11 +696,15 @@
       "layer": "external",
       "major": true,
       "purpose": "Encloses the timing drive and front oil pump, and carries the water pump.",
-      "how": "The cast cover seals the chain compartment and provides mountings for the chain tensioning components and front crankshaft seal. It also houses the belt-driven water pump, keeping the timing drive separated from the coolant circuit.",
+      "how": "The cast cover closes the chain compartment and holds the front crankshaft seal. The water pump bolts to its front face.",
       "location": "At the belt end of the engine, between the timing chains and the accessory pulleys.",
+      "service": "Toyota's 2012 FJ Cruiser procedure shows 26 bolts and two nuts holding this cover, tightened by area.",
       "interacts": ["timing_chain_primary", "timing_chains_secondary", "crank_sprocket_oil_pump", "water_pump", "crank_pulley", "chain_tensioners_guides"],
-      "specs": [["Water pump mounting", "Housed on the timing chain cover (secondary source)"]],
-      "accuracy": "Photographs and Toyota manual data verify the external layout; the water-pump mounting is secondary-source data and internal passages are estimated."
+      "specs": [
+        ["Carries", "Water pump, front crankshaft seal"],
+        ["Fixings", "26 bolts and 2 nuts"]
+      ],
+      "accuracy": "Toyota data: fixing count. Photos, partly from related models: ribs, bosses and openings. Estimated: internal shape and wall thickness."
     },
     {
       "id": "ignition_coils",
@@ -656,14 +717,15 @@
       "layer": "external",
       "major": true,
       "purpose": "Generate the high voltage needed to fire each spark plug.",
-      "how": "Each coil contains its own igniter and serves one cylinder in the direct ignition system. The engine controller switches the coil's primary circuit, inducing a high-voltage pulse in the secondary winding for its spark plug.",
+      "how": "Each coil has its own igniter and fires one spark plug. The engine computer times each spark separately.",
       "location": "Along the top of both camshaft covers, directly above the spark plugs.",
+      "service": "Each coil has one bolt and one plug. Listings disagree on the coil number (90919-02256 or 02250), so order by VIN.",
       "interacts": ["spark_plugs", "wiring_harness", "cam_cover_rh", "cam_cover_lh", "cylinder_head_rh", "cylinder_head_lh"],
       "specs": [
         ["Ignition system", "DIS"],
         ["Coil arrangement", "One coil with igniter per cylinder"]
       ],
-      "accuracy": "Toyota verifies the one-coil-per-cylinder DIS layout with integral igniters; connector, boot and coil-body dimensions are estimated from photographs."
+      "accuracy": "Toyota data: one coil with igniter per cylinder. Parts listings: coil number, disputed. Photos: shape. Estimated: boot, connector and body sizes."
     },
     {
       "id": "spark_plugs",
@@ -676,15 +738,16 @@
       "layer": "internal",
       "major": true,
       "purpose": "Ignite the compressed air and fuel mixture in each cylinder.",
-      "how": "High voltage from the ignition coil jumps across the plug gap, creating a spark that starts combustion. Iridium electrodes resist erosion and support the long service interval.",
+      "how": "A spark jumps the gap and lights the mixture. Iridium tips wear slowly, which allows a long service interval.",
       "location": "Threaded into each cylinder head beneath its ignition coil, with the tip inside the combustion chamber.",
+      "service": "Japanese engines from July 2013 use Denso SK16HR11 plugs, gap 1.1 mm. Remove the ignition coil to reach each plug.",
       "interacts": ["ignition_coils", "cylinder_head_rh", "cylinder_head_lh", "pistons"],
       "specs": [
-        ["Plug type", "DENSO SK20HR11 iridium"],
-        ["Gap", "1.0-1.1 mm"],
-        ["Service interval", "200,000 km / 120,000 mile"]
+        ["Plug type", "Denso SK16HR11 iridium (Japan, from July 2013)"],
+        ["Gap", "1.1 mm"],
+        ["Interval", "Toyota US 2010 figure: 200,000 km / 120,000 miles"]
       ],
-      "accuracy": "Toyota verifies the plug type, gap and service interval; thread, hex and ceramic insulator geometry is estimated."
+      "accuracy": "Toyota data: iridium plug, gap and interval (2010, US). Denso Japan: plug type from July 2013. Estimated: thread and insulator shape."
     },
     {
       "id": "vvt_oil_control_valves",
@@ -699,13 +762,14 @@
       "purpose": "Control the oil flow that advances and retards the four VVT-i controllers.",
       "how": "The engine controller operates each solenoid valve to direct pressurised oil to the appropriate side of a VVT-i vane. Two valves per bank regulate the intake and exhaust camshafts independently.",
       "location": "On the camshaft covers near the front VVT-i controllers, two on each bank.",
+      "service": "Each has one bolt and an O-ring. The four are not all the same part, so match the position when ordering.",
       "interacts": ["vvt_intake", "vvt_exhaust", "cam_cover_rh", "cam_cover_lh", "wiring_harness", "crank_sprocket_oil_pump"],
       "specs": [
         ["Quantity", "4"],
         ["Arrangement", "2 per bank"],
         ["Function", "Oil control valves"]
       ],
-      "accuracy": "Toyota verifies the quantity and two-per-bank arrangement; valve bodies, screens and connectors are estimated from photographs."
+      "accuracy": "Toyota data: four valves, two per bank. Parts listing: part numbers. Photos: shape. Estimated: screens and inner spool."
     },
     {
       "id": "vvt_sensors",
@@ -720,13 +784,14 @@
       "purpose": "Report the position of each camshaft so the engine controller can regulate VVT-i.",
       "how": "Each MRE sensor reads a three-tooth rotor on its camshaft. The controller compares these signals with crankshaft position and adjusts the oil control valves to achieve the requested camshaft phase.",
       "location": "On the camshaft covers beside the camshaft rotors, one for each camshaft.",
+      "service": "Each is held by one bolt and has a three-pin plug.",
       "interacts": ["vvt_intake", "vvt_exhaust", "camshafts_intake", "camshafts_exhaust", "wiring_harness", "crank_position_sensor"],
       "specs": [
         ["Quantity", "4"],
         ["Sensor type", "MRE"],
         ["Rotor", "3-tooth"]
       ],
-      "accuracy": "Toyota verifies the sensor count, MRE type and three-tooth rotors; sensor bodies, brackets and connector geometry are estimated."
+      "accuracy": "Toyota data: four MRE sensors reading three-tooth rotors. Photos: shape. Estimated: body, bracket and connector sizes."
     },
     {
       "id": "crank_position_sensor",
@@ -740,12 +805,13 @@
       "purpose": "Provides crankshaft speed and position information for ignition and fuel injection control.",
       "how": "A pick-up coil responds to teeth passing on the crankshaft trigger wheel. The gap created by the missing teeth gives the engine controller a position reference, while tooth frequency indicates engine speed.",
       "location": "At the front of the engine, low on the timing cover beside the crankshaft trigger wheel.",
+      "service": "One bolt holds it.",
       "interacts": ["crankshaft", "timing_cover", "wiring_harness", "ignition_coils", "fuel_injectors"],
       "specs": [
         ["Sensor type", "Pick-up coil"],
         ["Trigger wheel", "36-2 teeth"]
       ],
-      "accuracy": "Toyota verifies the pick-up coil and 36-2 tooth trigger; sensor position follows photographs and its body and bracket are estimated."
+      "accuracy": "Toyota data: pick-up coil and 36-2 tooth wheel. Photos: position. Estimated: body and bracket. The trigger wheel is not shown separately."
     },
     {
       "id": "coolant_temp_sensor",
@@ -757,11 +823,14 @@
       "layer": "external",
       "major": false,
       "purpose": "Measures coolant temperature for engine management and diagnostics.",
-      "how": "A thermistor changes electrical resistance as coolant temperature changes. The engine controller uses the resulting signal to help manage fuel delivery, ignition timing and temperature-related diagnostics.",
-      "location": "In the coolant outlet housing at the front of the engine, where it senses coolant leaving the heads.",
-      "interacts": ["coolant_outlet", "thermostat_housing", "water_pump", "wiring_harness", "fuel_injectors"],
-      "specs": [["Sensor type", "Coolant thermistor"]],
-      "accuracy": "Toyota verifies the coolant thermistor; photographs guide its location and the threaded body and connector are estimated."
+      "how": "Its resistance changes with coolant temperature. The engine computer uses this to set fuelling, ignition timing and warnings.",
+      "location": "At the rear of the left cylinder head, by the rear coolant passage.",
+      "service": "Fit a new sealing gasket when replacing it.",
+      "interacts": ["coolant_outlet", "cylinder_head_lh", "wiring_harness", "fuel_injectors"],
+      "specs": [
+        ["Sensor type", "Coolant thermistor"]
+      ],
+      "accuracy": "Toyota data: thermistor, and a rear coolant passage position on the later Land Cruiser 300. Photos: sensor shape. Estimated: exact position and size."
     },
     {
       "id": "knock_sensors",
@@ -775,14 +844,15 @@
       "major": false,
       "purpose": "Detect abnormal combustion so the engine controller can prevent damaging knock.",
       "how": "Each flat sensor converts engine vibration into an electrical signal. When the controller identifies the vibration pattern of knock, it can retard ignition timing and then restore it as conditions allow.",
-      "location": "One sensor is mounted on each bank in the valley, beneath the intake manifold.",
+      "location": "In the valley under the intake manifold, one behind the other.",
+      "service": "The intake manifold and the valley coolant pipe have to come off to reach them.",
       "interacts": ["engine_block", "wiring_harness", "ignition_coils", "pistons", "intake_manifold_lower"],
       "specs": [
         ["Quantity", "2"],
         ["Type", "Flat knock sensors"],
         ["Arrangement", "1 per bank"]
       ],
-      "accuracy": "Toyota verifies two flat sensors, one per bank; the mounting details and sensor dimensions are estimated."
+      "accuracy": "Toyota data: two flat sensors, one per bank. Photos: shape. Estimated: exact positions and size."
     },
     {
       "id": "oil_filler_cap",
@@ -794,10 +864,11 @@
       "layer": "external",
       "major": false,
       "purpose": "Provides access for topping up the engine oil and seals the filler opening.",
-      "how": "Removing the cap opens a path through the cylinder-head area to the sump. Refitting the cap seals the neck, helping to retain oil vapour and exclude dirt and moisture.",
-      "location": "On top of the vehicle-left camshaft cover, near the front.",
-      "interacts": ["cam_cover_lh", "cam_housing_lh", "oil_pan_upper", "vacuum_hoses"],
-      "accuracy": "Photographs verify the cap style and vehicle-left location; the neck's internal baffles and sealing detail are estimated."
+      "how": "Oil poured in here drains through the head to the sump. The cap seals the neck against oil vapour and dirt.",
+      "location": "At the front of the left camshaft cover.",
+      "service": "Top up here. An oil change with a new filter takes 6.1 L.",
+      "interacts": ["cam_cover_lh", "cam_housing_lh", "engine_cover"],
+      "accuracy": "Toyota data: oil capacities. Photos, partly from related models: angled black neck and plain cap on the left cover. Estimated: baffles and sealing detail."
     },
     {
       "id": "crank_pulley",
@@ -811,9 +882,12 @@
       "purpose": "Drives the accessory belt and reduces crankshaft torsional vibration.",
       "how": "The crankshaft turns the pulley, which drives the single belt for the engine accessories. A compliant damper section reduces torsional vibration transmitted through the crankshaft nose.",
       "location": "At the centre of the belt end, on the crankshaft nose ahead of the timing cover.",
+      "service": "Its notch lines up with the 0 mark on the timing cover at top dead centre.",
       "interacts": ["crankshaft", "drive_belt", "water_pump", "timing_cover"],
-      "specs": [["Drive", "Single serpentine V-ribbed belt"]],
-      "accuracy": "Toyota data verifies the single-belt drive; pulley diameter, damper section and bolt pattern are estimated from photographs."
+      "specs": [
+        ["Drive", "Single serpentine V-ribbed belt"]
+      ],
+      "accuracy": "Toyota data: single belt drive and timing notch. Photos, aftermarket parts: spoked centre. Estimated: diameter, damper section and bolts."
     },
     {
       "id": "water_pump",
@@ -825,16 +899,16 @@
       "layer": "external",
       "major": true,
       "purpose": "Circulates coolant through the engine and the vehicle's cooling system.",
-      "how": "The serpentine belt drives an impeller inside the pump housing. Coolant enters from the inlet side and is pushed through the block and head water jackets before returning through the outlet and radiator circuit.",
-      "location": "At the front centre of the engine above the crank pulley, housed on the timing chain cover.",
-      "interacts": ["drive_belt", "timing_cover", "thermostat_housing", "coolant_outlet", "coolant_hoses", "engine_block"],
+      "how": "The belt turns the pulley and impeller. Coolant is pushed through the block and heads. The front flange and four studs carry the fan coupling.",
+      "location": "At the front centre, above the crank pulley, bolted to the timing cover.",
+      "service": "Toyota 16100-39545 on Japanese listings. It has 17 bolts of three types, so keep them in order. Refill with Super Long Life Coolant.",
+      "interacts": ["drive_belt", "timing_cover", "thermostat_housing", "coolant_outlet", "coolant_hoses", "fan_clutch"],
       "specs": [
-        ["Coolant capacity, manual", "9.4 L"],
-        ["Coolant capacity, automatic", "9.8 L"],
         ["Coolant type", "Toyota Super Long Life Coolant"],
-        ["Pump mounting", "On the timing chain cover (secondary source)"]
+        ["Coolant capacity, automatic", "9.8 L"],
+        ["Fixing bolts", "17"]
       ],
-      "accuracy": "Toyota verifies the coolant data and photographs verify the pulley layout; pump mounting is secondary-source data and the impeller is estimated."
+      "accuracy": "Toyota data: 17 bolts and coolant capacity. Photos: wide casting, pulley, studs and fan flange; mounting on the timing cover also from a secondary source. Estimated: impeller and passages."
     },
     {
       "id": "cooling_fan",
@@ -846,11 +920,13 @@
       "layer": "external",
       "major": true,
       "purpose": "Draws air through the radiator when road speed does not provide enough cooling airflow.",
-      "how": "The fluid coupling turns the fan using drive from the engine belt. Fan speed varies with coupling engagement, providing radiator airflow with controlled noise and power consumption.",
+      "how": "The fluid coupling turns the fan from the water pump pulley. It pulls air through the radiator, faster when more cooling is needed.",
       "location": "Ahead of the engine at the belt end, facing the vehicle radiator.",
       "interacts": ["fan_clutch", "water_pump", "drive_belt", "coolant_hoses"],
-      "specs": [["Drive", "Belt-driven fan with fluid coupling"]],
-      "accuracy": "Toyota verifies the belt drive and fluid coupling; blade count, blade profile, fan diameter and shroud clearance are estimated from photographs."
+      "specs": [
+        ["Drive", "Belt-driven fan with fluid coupling"]
+      ],
+      "accuracy": "Toyota data: belt drive with fluid coupling. Photos: seven cream blades. Estimated: blade shape and diameter."
     },
     {
       "id": "fan_clutch",
@@ -862,11 +938,13 @@
       "layer": "external",
       "major": false,
       "purpose": "Varies the drive transmitted to the cooling fan to suit cooling demand.",
-      "how": "A viscous coupling transmits torque from the belt-driven pulley to the fan. Fluid shear allows controlled slip, reducing fan speed and power loss when full airflow is not required.",
-      "location": "Between the water-pump drive and the cooling fan at the front of the engine.",
+      "how": "A viscous fluid carries drive from the water pump flange to the fan. It slips when little cooling is needed, which saves power and noise.",
+      "location": "Between the water pump pulley and the fan.",
       "interacts": ["cooling_fan", "water_pump", "drive_belt"],
-      "specs": [["Type", "Fluid coupling"]],
-      "accuracy": "Toyota verifies the fluid-coupling principle; the housing shape, internal plates and control detail are estimated from photographs."
+      "specs": [
+        ["Type", "Fluid coupling"]
+      ],
+      "accuracy": "Toyota data: fluid coupling. Photos: finned housing. Estimated: fin count, sizes and internals."
     },
     {
       "id": "drive_belt",
@@ -880,9 +958,14 @@
       "purpose": "Transmits crankshaft power to the engine's belt-driven accessories.",
       "how": "The single V-ribbed belt uses its grooved face to drive the accessory pulleys and its back face to run over several guide pulleys. The automatic tensioner maintains the tension needed to prevent slip.",
       "location": "Across the front of the engine, following a serpentine path around all the accessory pulleys.",
-      "interacts": ["crank_pulley", "water_pump", "alternator", "ac_compressor", "ps_pump", "belt_tensioner"],
-      "specs": [["Type", "Single serpentine V-ribbed belt"]],
-      "accuracy": "Toyota verifies the single serpentine belt and manual-based routing; belt length, width and detailed pulley contact geometry are estimated."
+      "service": "Japanese part 99367-H2150, also sold as 7PK2150.",
+      "interacts": ["crank_pulley", "water_pump", "alternator", "ac_compressor", "ps_pump", "belt_tensioner", "idler_pulleys"],
+      "specs": [
+        ["Type", "Single V-ribbed belt"],
+        ["Length", "2150 mm"],
+        ["Ribs", "7"]
+      ],
+      "accuracy": "Toyota data: single belt. Parts listings: 2150 mm and seven ribs. Photos: route. Estimated: belt width and pulley contact."
     },
     {
       "id": "belt_tensioner",
@@ -894,10 +977,11 @@
       "layer": "external",
       "major": false,
       "purpose": "Maintains the serpentine belt tension needed for reliable accessory drive.",
-      "how": "An automatic tensioner applies a controlled load to the belt through its pulley. It accommodates belt stretch and changes in accessory load, helping to prevent slip and excessive belt movement.",
+      "how": "A sprung arm presses a smooth pulley on the back of the belt. It keeps tension steady as the belt wears and loads change.",
       "location": "At the front of the engine on the vehicle-left side of the crank pulley, bearing on the back of the belt.",
+      "service": "Five bolts hold it. Japanese listings give 16620-31051, so check the build date.",
       "interacts": ["drive_belt", "crank_pulley", "water_pump", "idler_pulleys"],
-      "accuracy": "Toyota manual data and photographs verify the belt contact and location; the internal mechanism and pulley dimensions are estimated."
+      "accuracy": "Toyota data: fixing count. Parts listing: part number. Photos: long bracket and arm. Estimated: spring, pivot and pulley size."
     },
     {
       "id": "idler_pulleys",
@@ -909,10 +993,14 @@
       "layer": "external",
       "major": false,
       "purpose": "Guide the serpentine belt and maintain useful wrap around the driven pulleys.",
-      "how": "Each idler rotates on its own bearing and changes the belt's direction without driving an accessory. Their positions create the required routing and help keep the belt stable.",
+      "how": "Three smooth idlers bear on the back of the belt. They set its route and give the driven pulleys enough wrap.",
       "location": "At several points around the front belt path, between the driven accessories.",
+      "service": "The idlers have different part numbers (16603 and 16604 series), so order by VIN.",
       "interacts": ["drive_belt", "water_pump", "alternator", "ps_pump", "belt_tensioner"],
-      "accuracy": "Toyota manual data and photographs verify the idler arrangement and belt routing; pulley diameters, widths and bearings are estimated."
+      "accuracy": "Toyota data: none for sizes. Photos: positions of three idlers. Parts listings: numbers. Estimated: diameters, widths and bearings.",
+      "specs": [
+        ["Quantity", "3"]
+      ]
     },
     {
       "id": "alternator",
@@ -926,12 +1014,14 @@
       "purpose": "Supplies electrical power and charges the vehicle battery while the engine runs.",
       "how": "The belt drives the alternator rotor, producing alternating current that is rectified and regulated for the vehicle. Segment-conductor windings form the stator, and a one-way clutch pulley reduces belt disturbances caused by rotor inertia.",
       "location": "High on the vehicle-left side at the front of the engine.",
+      "service": "Japanese listings show 27060-31180 before August 2014 and 27060-31260 after. Two bolts fix it to the engine, plus a bracket.",
       "interacts": ["drive_belt", "wiring_harness", "engine_block", "oil_filter_bracket"],
       "specs": [
         ["Type", "Segment conductor"],
+        ["Output", "12 V, 100 A (parts listing)"],
         ["Pulley", "One-way clutch"]
       ],
-      "accuracy": "Toyota verifies the segment-conductor construction and one-way clutch pulley; photographs guide the mounting and the casing dimensions are estimated."
+      "accuracy": "Toyota data: segment conductor type with one-way clutch pulley. Parts listing: 100 A and part numbers. Photos: casing. Estimated: dimensions."
     },
     {
       "id": "ac_compressor",
@@ -946,7 +1036,7 @@
       "how": "Driven by the serpentine belt, the compressor raises the pressure of incoming refrigerant vapour. The refrigerant then passes through the vehicle's condenser, expansion device and evaporator to provide cabin cooling.",
       "location": "Low on the vehicle-left side at the front of the engine.",
       "interacts": ["drive_belt", "wiring_harness", "engine_block", "alternator"],
-      "accuracy": "Photographs verify the low vehicle-left mounting and belt drive; the internal compressor mechanism and pulley dimensions are estimated."
+      "accuracy": "Toyota data: none. Parts listing: 88320-6A540. Photos: round body and lugs. Estimated: pulley size and internals."
     },
     {
       "id": "ps_pump",
@@ -958,14 +1048,14 @@
       "layer": "external",
       "major": true,
       "purpose": "Supplies the hydraulic pressure used to assist the vehicle's steering.",
-      "how": "The serpentine belt drives a vane pump that moves power-steering fluid through the hydraulic circuit. A pressure sensor on the pump allows the engine controller to respond to steering load.",
-      "location": "High on the vehicle-right side at the front of the engine.",
+      "how": "The belt turns a four-hole pulley on a vane pump. The pump sends fluid to the steering. A pressure sensor tells the engine computer when the load rises.",
+      "location": "Low on the right side at the front, below the water pump centre.",
       "interacts": ["drive_belt", "ps_pipes", "wiring_harness", "engine_block"],
       "specs": [
         ["Pump type", "Vane pump"],
         ["Sensor", "PS oil pressure sensor on the vane pump"]
       ],
-      "accuracy": "Toyota verifies the vane pump and its pressure sensor; photographs guide the mounting and the internal vanes and pulley dimensions are estimated."
+      "accuracy": "Toyota data: vane pump with pressure sensor. Photos, partly from related models: position and four-hole pulley. Estimated: dimensions and internals."
     },
     {
       "id": "thermostat_housing",
@@ -977,15 +1067,16 @@
       "layer": "external",
       "major": true,
       "purpose": "Regulates coolant flow to control engine warm-up and operating temperature.",
-      "how": "The thermostat modulates flow between the engine and radiator in response to coolant temperature. During warm-up it restricts radiator flow, then opens as temperature rises so the radiator can remove heat.",
-      "location": "At the front of the engine, on the vehicle-left side of the water pump.",
+      "how": "The thermostat sits where the black inlet pipe meets the silver housing. It stays closed while the engine warms up, then opens so coolant can flow from the radiator.",
+      "location": "At the front, on the left-hand end of the silver housing above the water pump.",
+      "service": "It is sold with the inlet as one part (Toyota 16031-31011). Aftermarket listings give an opening temperature of 82°C.",
       "interacts": ["water_pump", "coolant_hoses", "coolant_outlet", "coolant_temp_sensor", "timing_cover"],
       "specs": [
         ["Coolant type", "Toyota Super Long Life Coolant"],
-        ["Coolant capacity, manual", "9.4 L"],
-        ["Coolant capacity, automatic", "9.8 L"]
+        ["Coolant capacity, automatic", "9.8 L"],
+        ["Opening temperature", "About 82°C (aftermarket figure)"]
       ],
-      "accuracy": "Toyota verifies the coolant data and photographs verify the housing location; thermostat dimensions and internal bypass details are estimated."
+      "accuracy": "Toyota data: coolant capacity. Parts listing: inlet with thermostat, with opening temperature from aftermarket sellers. Photos: black plastic pipe. Estimated: inner parts."
     },
     {
       "id": "coolant_outlet",
@@ -997,10 +1088,11 @@
       "layer": "external",
       "major": false,
       "purpose": "Collects coolant leaving the cylinder heads and provides the rear bypass connection.",
-      "how": "The front outlet directs hot coolant towards the radiator and thermostat circuit. The rear casting links coolant passages between the heads, supporting circulation and balanced temperatures around the engine.",
-      "location": "The outlet is at the upper front centre, with the bypass casting between the rear of the cylinder heads.",
+      "how": "The silver thermostat housing on the front carries the upper radiator hose neck. A pipe through the valley joins it to the rear bypass between the heads.",
+      "location": "At the front above the water pump, through the valley, and across the rear of the heads.",
+      "service": "Refill the cooling system with Toyota Super Long Life Coolant, 9.8 L for the automatic.",
       "interacts": ["cylinder_head_rh", "cylinder_head_lh", "thermostat_housing", "coolant_hoses", "water_pump", "coolant_temp_sensor"],
-      "accuracy": "Photographs verify the front outlet and rear bypass casting; internal passages, wall thicknesses and small fittings are estimated."
+      "accuracy": "Toyota data: none for shape. Photos, partly from related models and not confirmed for FJ: silver housing, outlet and rear bypass. Estimated: passages and small fittings."
     },
     {
       "id": "intake_manifold_lower",
@@ -1012,11 +1104,14 @@
       "layer": "external",
       "major": true,
       "purpose": "Distributes air from the surge tank to the intake ports in both cylinder heads.",
-      "how": "The lower manifold forms individual intake passages between the common chamber and the heads. Its runners deliver air to the upright intake ports, and the injectors add fuel close to those ports.",
+      "how": "Six passages carry air from the surge tank down to the intake ports. The injectors spray fuel close to the ports.",
       "location": "In the valley between the cylinder heads, directly beneath the surge tank.",
+      "service": "Six bolts and four nuts hold it. The surge tank comes off first.",
       "interacts": ["surge_tank", "cylinder_head_rh", "cylinder_head_lh", "fuel_injectors", "fuel_rail", "throttle_body"],
-      "specs": [["Port form", "Upright intake ports"]],
-      "accuracy": "Toyota verifies the upright intake ports and port-injection arrangement; runner shapes, wall thicknesses and mounting details are estimated."
+      "specs": [
+        ["Intake ports", "Upright"]
+      ],
+      "accuracy": "Toyota data: upright ports, port injection and fixing count. Photos: six-port casting. Estimated: runner shapes and wall thickness."
     },
     {
       "id": "surge_tank",
@@ -1028,14 +1123,15 @@
       "layer": "external",
       "major": true,
       "purpose": "Receives air from the throttle body and supplies the intake runners with a common air chamber.",
-      "how": "The plastic chamber smooths individual-cylinder intake pulses before air enters the runners. ACIS variable intake was dropped for 2010, so this intake does not use an ACIS changeover valve to alter its effective intake geometry.",
+      "how": "The plastic chamber shares air from the throttle between six runners and smooths intake pulses. The 2010-on engine has no variable intake (ACIS) valve.",
       "location": "Above the intake valley and vehicle-left bank, with curved runners crossing towards the opposite side.",
+      "service": "Four bolts, two nuts and two stays hold it. Gasket 17176-31140 is listed for engines from September 2012.",
       "interacts": ["throttle_body", "intake_manifold_lower", "intake_hose", "vacuum_hoses", "engine_cover"],
       "specs": [
-        ["Construction", "Plastic intake air chamber"],
-        ["2010 intake", "ACIS variable intake discontinued"]
+        ["Construction", "Plastic"],
+        ["Variable intake", "None (ACIS dropped for 2010)"]
       ],
-      "accuracy": "Toyota verifies the plastic air chamber and that ACIS was discontinued for 2010; chamber volume, runner forms and external ribs are estimated."
+      "accuracy": "Toyota data: plastic air chamber and no ACIS from 2010. Parts listing: fixings and gasket. Photos: layout and ribs. Estimated: volume and inner shape."
     },
     {
       "id": "throttle_body",
@@ -1047,16 +1143,15 @@
       "layer": "external",
       "major": true,
       "purpose": "Regulates the airflow entering the engine in response to driver demand and engine-control commands.",
-      "how": "The link-less ETCS-i system uses an electric motor to position the throttle plate. A non-contact position sensor provides feedback, allowing the engine controller to coordinate airflow with fuel injection and other torque controls.",
+      "how": "An electric motor turns the throttle plate. A sensor reports its angle to the engine computer. There is no cable to the pedal.",
       "location": "At the front centre of the intake, between the intake hose and the surge tank.",
       "interacts": ["surge_tank", "intake_hose", "wiring_harness", "intake_manifold_lower", "vacuum_hoses"],
       "specs": [
-        ["Throttle bore", "70 mm"],
-        ["System", "Link-less electronic throttle ETCS-i"],
-        ["Position sensor", "Non-contact"],
-        ["Previous bore", "65 mm"]
+        ["Bore", "70 mm"],
+        ["System", "ETCS-i electronic throttle"],
+        ["Position sensor", "Non-contact"]
       ],
-      "accuracy": "Toyota verifies the bore, ETCS-i operation and non-contact sensor; photographs guide the body shape and the motor housing details are estimated."
+      "accuracy": "Toyota data: 70 mm bore, electronic throttle and non-contact sensor. Photos, one angle: body shape. Estimated: motor housing detail."
     },
     {
       "id": "intake_hose",
@@ -1068,11 +1163,13 @@
       "layer": "external",
       "major": true,
       "purpose": "Carries filtered air to the throttle body and reduces induction noise.",
-      "how": "The corrugated hose accommodates engine movement while maintaining a sealed air path. Resonator chambers connected to the duct reduce unwanted intake sound, and the upstream air-cleaner outlet contains the hot-wire mass air flow meter and intake air temperature sensor.",
+      "how": "The corrugated hose carries filtered air to the throttle and allows for engine movement. The resonator chambers reduce intake noise.",
       "location": "At the front of the engine, running from the throttle body towards the vehicle-right air-cleaner assembly. The resonator sits above and behind the hose.",
       "interacts": ["throttle_body", "surge_tank", "engine_cover", "vacuum_hoses"],
-      "specs": [["Upstream metering", "Hot-wire mass air flow meter with intake air temperature sensor in the air cleaner outlet"]],
-      "accuracy": "Toyota verifies the air-cleaner sensor arrangement and photographs verify the hose routing; corrugations and resonator volume are estimated."
+      "specs": [
+        ["Upstream metering", "Hot-wire mass air flow meter with intake air temperature sensor in the air cleaner outlet"]
+      ],
+      "accuracy": "Toyota data: air flow meter in the air cleaner outlet. Parts listing: hose number. Photos: hose and resonator. Estimated: corrugations and volume."
     },
     {
       "id": "engine_cover",
@@ -1087,7 +1184,7 @@
       "how": "The moulded cover fits over the top of the intake assembly and shields the components immediately beneath it. It also provides a modest barrier to intake noise without carrying engine loads.",
       "location": "At the very top of the engine, above the surge tank.",
       "interacts": ["surge_tank", "intake_manifold_lower", "intake_hose"],
-      "accuracy": "Photographs verify the external cover form and position; underside ribs, clips and wall thickness are estimated."
+      "accuracy": "Toyota data: none. Photos: outer shape. Parts listing: number. Estimated: underside, clips and thickness."
     },
     {
       "id": "fuel_injectors",
@@ -1100,16 +1197,17 @@
       "layer": "external",
       "major": true,
       "purpose": "Meter and atomise fuel for each cylinder near its intake port.",
-      "how": "The engine controller operates the injectors sequentially in the multiport system. Fuel leaving each twelve-hole nozzle forms a fine spray in the intake port, where it mixes with incoming air.",
-      "location": "One injector serves each cylinder, mounted between a fuel delivery pipe and its intake port.",
+      "how": "Each injector opens in turn and sprays a fine mist into its intake port.",
+      "location": "One per cylinder, between the fuel rail and the intake port.",
+      "service": "The system runs at 324 kPa. Release the fuel pressure before removing an injector.",
       "interacts": ["fuel_rail", "intake_manifold_lower", "cylinder_head_rh", "cylinder_head_lh", "wiring_harness", "valves_intake"],
       "specs": [
         ["Injection", "Sequential multiport"],
-        ["Injector nozzle", "12-hole"],
+        ["Nozzle", "12-hole"],
         ["Fuel pressure", "324 kPa"],
-        ["Fuel", "Regular fuel 87 AKI / 91 RON or higher; E20 compatible"]
+        ["Fuel", "Unleaded regular"]
       ],
-      "accuracy": "Toyota verifies sequential multiport injection, the twelve-hole nozzles and fuel pressure; injector bodies and nozzle-hole geometry are estimated."
+      "accuracy": "Toyota data: sequential multiport, 12-hole nozzles and fuel pressure. Photos: shape. Estimated: body and nozzle detail."
     },
     {
       "id": "fuel_rail",
@@ -1121,16 +1219,16 @@
       "layer": "external",
       "major": true,
       "purpose": "Distributes pressurised fuel evenly to the injectors on both banks.",
-      "how": "The plastic delivery pipes connect the fuel supply to each injector. A pulsation damper reduces pressure fluctuations caused by injector operation, while a pressure regulator maintains the required fuel pressure.",
-      "location": "Above the lower intake manifold, running alongside the injectors on each bank.",
+      "how": "One black plastic loop has a rail on each bank and a crossover at the front. A damper at the left rear smooths pressure pulses from the injectors.",
+      "location": "Above the injectors on both banks, with its inlet at the left rear.",
+      "service": "The system runs at 324 kPa. Release the fuel pressure before opening any joint.",
       "interacts": ["fuel_injectors", "intake_manifold_lower", "cylinder_head_rh", "cylinder_head_lh"],
       "specs": [
         ["Construction", "Plastic delivery pipe"],
         ["Fuel pressure", "324 kPa"],
-        ["Pressure control", "Pulsation damper and pressure regulator"],
-        ["Pump control", "3-speed fuel pump control"]
+        ["Fuel system control", "Pulsation damper, pressure regulator, 3-speed pump control"]
       ],
-      "accuracy": "Toyota verifies the plastic pipes, pressure and control components; pipe routing, mounting brackets and connector details are estimated."
+      "accuracy": "Toyota data: plastic delivery pipe, pressure and pulsation damper. Parts listing: number. Photos: one black loop. Estimated: route detail, brackets and connectors."
     },
     {
       "id": "exhaust_manifold_rh",
@@ -1142,14 +1240,15 @@
       "layer": "external",
       "major": true,
       "purpose": "Collects exhaust gas from the vehicle-right cylinder bank and directs it into the exhaust system.",
-      "how": "Stainless-steel runners merge the pulses from the bank's exhaust ports into a common outlet. The manifold also carries an air-fuel ratio sensor and a secondary-air connection where that system is fitted.",
-      "location": "On the outer side of the vehicle-right cylinder head, with its outlet pointing rearward and down.",
+      "how": "Three runners join into a log that feeds a catalytic converter built into the same assembly. The outlet flange leads to the rest of the exhaust.",
+      "location": "On the outer side of the right cylinder head, with the converter pointing rearward and down.",
+      "service": "Six nuts hold it to the head. The converter is part of the assembly (Toyota 17140-31600 on Japanese listings).",
       "interacts": ["cylinder_head_rh", "valves_exhaust", "heat_shields", "air_injection", "af_sensors"],
       "specs": [
         ["Material", "Stainless steel"],
-        ["2010 revision", "Manifold shape changed for 2010"]
+        ["Catalytic converter", "In the manifold assembly"]
       ],
-      "accuracy": "Toyota verifies the stainless construction and 2010 shape change; photographs guide the runners and the detailed collector geometry is estimated."
+      "accuracy": "Toyota data: stainless, new shape for 2010, six nuts. Parts listing: number. Photos: runners and catalyst. Estimated: dimensions, stay and inner detail."
     },
     {
       "id": "exhaust_manifold_lh",
@@ -1161,14 +1260,15 @@
       "layer": "external",
       "major": true,
       "purpose": "Collects exhaust gas from the vehicle-left cylinder bank and directs it into the exhaust system.",
-      "how": "Stainless-steel runners merge the pulses from the bank's exhaust ports into a common outlet. The manifold also carries an air-fuel ratio sensor and a secondary-air connection where that system is fitted.",
-      "location": "On the outer side of the vehicle-left cylinder head, with its outlet pointing rearward and down.",
+      "how": "Three runners join into a log that feeds a catalytic converter built into the same assembly. The outlet flange leads to the rest of the exhaust.",
+      "location": "On the outer side of the left cylinder head, with the converter pointing rearward and down.",
+      "service": "Six nuts hold it to the head. The converter is part of the assembly (Toyota 17150-31600 on Japanese listings).",
       "interacts": ["cylinder_head_lh", "valves_exhaust", "heat_shields", "air_injection", "af_sensors"],
       "specs": [
         ["Material", "Stainless steel"],
-        ["2010 revision", "Manifold shape changed for 2010"]
+        ["Catalytic converter", "In the manifold assembly"]
       ],
-      "accuracy": "Toyota verifies the stainless construction and 2010 shape change; photographs guide the runners and the detailed collector geometry is estimated."
+      "accuracy": "Toyota data: stainless, new shape for 2010, six nuts. Parts listing: number. Photos: runners and catalyst. Estimated: dimensions, stay and inner detail."
     },
     {
       "id": "heat_shields",
@@ -1181,10 +1281,10 @@
       "layer": "external",
       "major": false,
       "purpose": "Reduce the heat radiated from the exhaust manifolds to nearby engine components.",
-      "how": "Embossed metal shields stand off from the hot manifold surfaces. The air gap and reflective outer material reduce heat transfer while the formed panels maintain their shape at high temperature.",
-      "location": "Over the outer faces of both exhaust manifolds.",
+      "how": "Pressed metal shields stand off the manifolds and converters. The air gap keeps heat away from nearby parts.",
+      "location": "Over the outer faces of both manifolds and around the converters.",
       "interacts": ["exhaust_manifold_rh", "exhaust_manifold_lh", "air_injection", "af_sensors", "wiring_harness"],
-      "accuracy": "Photographs verify the embossed aluminised shields and their coverage; sheet thickness, folds and fixing points are estimated."
+      "accuracy": "Toyota data: none for shape. Photos: embossed silver shields. Estimated: thickness, folds and fixings."
     },
     {
       "id": "air_injection",
@@ -1197,11 +1297,14 @@
       "layer": "external",
       "major": false,
       "purpose": "Adds controlled air to the exhaust to support emission control, particularly during catalyst warm-up.",
-      "how": "On engines equipped with secondary air injection, valves control air delivered to each exhaust manifold. The added oxygen supports oxidation of remaining fuel and helps the catalysts reach operating temperature.",
-      "location": "A valve sits on each camshaft cover, with a stainless corrugated pipe leading to its exhaust manifold.",
+      "how": "During warm-up an electric pump sends air through a valve on each bank into the manifold. The extra oxygen burns leftover fuel and warms the catalysts faster. The pump is not shown here.",
+      "location": "A silver valve on each camshaft cover, with a stainless pipe down to its manifold.",
+      "service": "Japanese repair shops report air valve replacement for fault codes P2440 and P2442.",
       "interacts": ["exhaust_manifold_rh", "exhaust_manifold_lh", "cam_cover_rh", "cam_cover_lh", "af_sensors", "heat_shields"],
-      "specs": [["Market coverage", "Present on photographed 2010+ engines; not confirmed for every FJ market"]],
-      "accuracy": "Toyota data confirms photographed 2010+ installations but not every market; pipe routes follow photographs and valve internals are estimated."
+      "specs": [
+        ["Japanese cars", "Listed with air pump 17610-0C040"]
+      ],
+      "accuracy": "Parts listing: fitted to Japanese cars, with pipe and pump numbers. Photos: silver valves and stainless pipes. Estimated: routing and internals. The air pump is not modelled."
     },
     {
       "id": "af_sensors",
@@ -1214,15 +1317,16 @@
       "layer": "external",
       "major": false,
       "purpose": "Measure exhaust oxygen before the catalysts so the engine controller can regulate the air-fuel mixture.",
-      "how": "Each planar heated sensor produces a signal related to the exhaust air-fuel ratio. The heater brings the sensor to working temperature quickly, and the controller uses its signal to correct fuel injection.",
-      "location": "Threaded into each exhaust manifold side, upstream of the corresponding catalyst.",
+      "how": "Each heated sensor reads the exhaust before the catalyst. The engine computer uses it to correct the fuelling.",
+      "location": "In the top of each manifold, just ahead of its converter.",
+      "service": "Japanese automatics list sensor 89467-60060. Bank 1 sensor 1 is on the right and bank 2 sensor 1 on the left.",
       "interacts": ["exhaust_manifold_rh", "exhaust_manifold_lh", "fuel_injectors", "wiring_harness", "air_injection"],
       "specs": [
         ["Quantity", "2"],
         ["Type", "Planar, heated air-fuel ratio sensors"],
         ["Position", "One in each manifold side"]
       ],
-      "accuracy": "Toyota verifies the planar heated sensors and manifold-side positions; sensor bodies, bosses and connector details are estimated."
+      "accuracy": "Toyota data: two planar heated sensors and their bank numbers. Parts listing: number. Estimated: exact positions and connector shape. Sensors after the catalysts are not modelled."
     },
     {
       "id": "starter_motor",
@@ -1236,6 +1340,7 @@
       "purpose": "Turns the crankshaft to start the engine.",
       "how": "Electrical power drives the starter motor and moves its pinion into engagement with the flexplate ring gear. The motor rotates the crankshaft until combustion is established, after which the pinion disengages.",
       "location": "At the rear on the vehicle-left side, passing through a block opening beside the bellhousing.",
+      "service": "Japanese part 28100-31131, 1.4 kW. The 2006 to 2009 engine used a 2.0 kW starter, so do not order by engine code alone.",
       "interacts": ["flexplate", "wiring_harness", "engine_block", "rear_seal_retainer"],
       "specs": [
         ["Rating", "1.4 kW, 12 V"],
@@ -1244,7 +1349,7 @@
         ["Mass", "3750 g"],
         ["Rotation", "Clockwise from pinion end"]
       ],
-      "accuracy": "Toyota verifies the starter type, rating, dimensions and rotation; photographs guide the mounting and the housing details are estimated."
+      "accuracy": "Toyota data: type, rating, length, mass and rotation. Parts listing: number. Photos: shape. Estimated: mounting and housing detail."
     },
     {
       "id": "engine_mounts",
@@ -1257,10 +1362,10 @@
       "layer": "external",
       "major": false,
       "purpose": "Transfer the engine's weight and torque reactions to the vehicle's engine mounts.",
-      "how": "The brackets bolt to the lower engine and provide mounting faces for the flexible vehicle mounts. Their shape locates the engine while the vehicle-side mount material controls transmitted vibration.",
-      "location": "On the lower sides of the engine block, beside the upper oil pan.",
+      "how": "A pressed black bracket bolts to each side of the block with four bolts. Its shelf rests on the rubber mount fixed to the vehicle.",
+      "location": "Low on each side of the block.",
       "interacts": ["engine_block", "oil_pan_upper", "exhaust_manifold_rh", "exhaust_manifold_lh"],
-      "accuracy": "Photographs verify the bracket positions and general form; mounting holes, reinforcement ribs and hidden faces are estimated."
+      "accuracy": "Toyota data: none. Photos: black pressed four-bolt brackets. Parts listings: numbers. Estimated: hole positions, thickness and hidden faces."
     },
     {
       "id": "wiring_harness",
@@ -1272,10 +1377,10 @@
       "layer": "external",
       "major": true,
       "purpose": "Carries power and control signals between the engine's electrical components and the vehicle.",
-      "how": "A protected loom branches into circuits for the sensors, ignition coils, injectors and actuators. Shaped connectors key each branch to its component, while the main loom keeps the wiring supported away from heat and moving parts.",
-      "location": "The main loom runs along the vehicle-right side, with branches crossing the engine to each component.",
+      "how": "A sleeved loom branches to the coils, injectors, sensors and valves. Each connector fits only its own part.",
+      "location": "Around the top of the engine: forward along the left, across the front and back along the right.",
       "interacts": ["ignition_coils", "fuel_injectors", "vvt_oil_control_valves", "vvt_sensors", "crank_position_sensor", "alternator"],
-      "accuracy": "Photographs verify the main vehicle-right loom and visible branches; exact branch lengths, clips and connector internals are estimated."
+      "accuracy": "Toyota data: none. Photos: thick sleeved loom. Estimated: routes, branches, clips and connectors. The Japanese engine loom number was not found."
     },
     {
       "id": "coolant_hoses",
@@ -1286,16 +1391,16 @@
       "confidence": "approximate",
       "layer": "external",
       "major": true,
-      "purpose": "Connect the engine coolant outlets and inlets to the radiator, heater and oil-cooler circuits.",
+      "purpose": "Connect the engine coolant outlets and inlets to the radiator and heater circuits.",
       "how": "Flexible reinforced hoses carry pressurised coolant while accommodating engine movement and thermal expansion. Clamped ends seal against the metal and plastic fittings at each housing.",
-      "location": "Around the front and rear of the engine, linking the coolant housings to vehicle-side pipework and the oil cooler.",
-      "interacts": ["thermostat_housing", "coolant_outlet", "water_pump", "oil_cooler", "ps_pipes"],
+      "location": "Around the front and rear of the engine, linking the coolant housings to vehicle-side pipework.",
+      "service": "Use Toyota Super Long Life Coolant. The automatic holds 9.8 L. Japanese listings replace radiator hose 16571-31291 with 16571-31292.",
+      "interacts": ["thermostat_housing", "coolant_outlet", "water_pump"],
       "specs": [
-        ["Coolant capacity, manual", "9.4 L"],
-        ["Coolant capacity, automatic", "9.8 L"],
-        ["Coolant type", "Toyota Super Long Life Coolant"]
+        ["Coolant type", "Toyota Super Long Life Coolant"],
+        ["Coolant capacity, automatic", "9.8 L"]
       ],
-      "accuracy": "Toyota verifies the coolant data and photographs guide the visible hose routes; hose diameters, reinforcement and hidden bends are estimated."
+      "accuracy": "Toyota data: coolant type and capacity. Parts listing: radiator hose number. Photos: visible routes. Estimated: sizes, clips and hidden bends."
     },
     {
       "id": "vacuum_hoses",
@@ -1307,25 +1412,25 @@
       "layer": "external",
       "major": false,
       "purpose": "Route crankcase vapour to the intake and transmit manifold vacuum to engine controls.",
-      "how": "Positive crankcase ventilation hoses carry blow-by vapour into the intake so it can be burned rather than released. Separate vacuum hoses provide pressure signals or operating vacuum to their connected devices.",
+      "how": "A PCV hose draws crankcase fumes from the left cover into the surge tank. A breather brings fresh air to the right cover. A further stub serves the brake booster.",
       "location": "Around the upper engine, connecting the camshaft-cover area to the intake assembly.",
       "interacts": ["cam_cover_rh", "cam_cover_lh", "surge_tank", "intake_hose", "throttle_body"],
-      "accuracy": "Photographs guide the visible PCV and vacuum connections; exact routing, internal diameters and hidden valves are estimated."
+      "accuracy": "Toyota data: none for routes. Photos: main connections. Estimated: routes, sizes and hidden valves."
     },
     {
       "id": "ps_pipes",
-      "name": "Power steering and oil cooler pipes",
+      "name": "Power steering pipes",
       "category": "cooling",
       "explode": [-5, 2, -2],
       "stage": 0,
       "confidence": "approximate",
       "layer": "external",
       "major": false,
-      "purpose": "Carry power-steering hydraulic fluid and coolant for the engine oil cooler through separate circuits.",
-      "how": "The power-steering pipes connect the pump to the steering hydraulic system, while the oil-cooler pipes carry coolant through the heat exchanger. Rigid sections provide stable routing and flexible sections accommodate movement and vibration.",
-      "location": "The steering pipes run from the vehicle-right pump, and the cooler pipes connect low on the vehicle-left side.",
-      "interacts": ["ps_pump", "oil_cooler", "coolant_hoses", "oil_filter_bracket", "engine_block"],
-      "accuracy": "Photographs verify the visible pipe routes and connections; internal diameters, wall thicknesses and fitting details are estimated."
+      "purpose": "Carry power steering fluid to and from the pump.",
+      "how": "The wide suction hose feeds the pump from the reservoir. The narrow pressure line sends fluid to the steering gear. Rubber sections allow for movement.",
+      "location": "At the power steering pump, low on the vehicle right side at the front.",
+      "interacts": ["ps_pump"],
+      "accuracy": "Parts listing: steering hose numbers. Photos: fittings at the pump. Estimated: sizes and routes. The hoses are cut short where they would leave the engine."
     }
   ]
 }
